@@ -1,0 +1,73 @@
+Project olist_ecommerce {
+  database_type: 'PostgreSQL'
+  Note: 'Olist E-Commerce Core Database Schema'
+}
+
+Table users {
+  user_id uuid [pk]
+  customer_zip_code_prefix char(5) [not null]
+  customer_city varchar(64) [not null]
+  customer_state char(2) [not null]
+}
+
+Table sellers {
+  seller_id uuid [pk]
+  seller_zip_code_prefix char(5) [not null]
+  seller_city varchar(64) [not null]
+  seller_state char(2) [not null]
+}
+
+Table products {
+  product_id uuid [pk]
+  product_category_name varchar(64) [null]
+  product_weight_g integer [null]
+  product_length_cm integer [null]
+  product_height_cm integer [null]
+  product_width_cm integer [null]
+}
+
+Table orders {
+  order_id uuid [pk]
+  user_id uuid [not null]
+  order_status varchar(20) [not null]
+  order_purchase_timestamp timestamptz [not null]
+  order_approved_at timestamptz [null]
+  order_delivered_carrier_date timestamptz [null]
+  order_delivered_customer_date timestamptz [null]
+  order_estimated_delivery_date timestamptz [not null]
+}
+
+Table order_items {
+  order_id uuid [not null]
+  order_item_id smallint [not null]
+  product_id uuid [not null]
+  seller_id uuid [not null]
+  shipping_limit_date timestamptz [not null]
+  price numeric(10,2) [not null]
+  freight_value numeric(10,2) [not null]
+
+  Indexes {
+    (order_id, order_item_id) [pk]
+    product_id [name: 'idx_order_items_product']
+    seller_id [name: 'idx_order_items_seller']
+  }
+}
+
+Table order_payments {
+  order_id uuid [not null]
+  payment_sequential smallint [not null]
+  payment_type varchar(20) [not null]
+  payment_installments smallint [not null]
+  payment_value numeric(10,2) [not null]
+
+  Indexes {
+    (order_id, payment_sequential) [pk]
+  }
+}
+
+// Relationships
+Ref: orders.user_id > users.user_id [delete: restrict]
+Ref: order_items.order_id > orders.order_id [delete: cascade]
+Ref: order_items.product_id > products.product_id [delete: restrict]
+Ref: order_items.seller_id > sellers.seller_id [delete: restrict]
+Ref: order_payments.order_id > orders.order_id [delete: cascade]
