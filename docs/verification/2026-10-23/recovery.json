@@ -1,0 +1,33 @@
+{
+  "backup_seconds": 3.897,
+  "create_and_restore_seconds": 11.155,
+  "create_restore_verify_seconds": 12.534,
+  "archive_bytes": 28508790,
+  "sha256": "5f8264ea44077dfb45d1625278aeffd3886f66bc0bc671941034b191e76bd147",
+  "counts": {
+    "olist_full": {
+      "users": 96096,
+      "sellers": 3095,
+      "products": 32951,
+      "orders": 98067,
+      "order_items": 111129,
+      "order_payments": 102429,
+      "order_status_events": 98067,
+      "order_liabilities": 0,
+      "schema_migrations": 5
+    },
+    "olist_restored_final": {
+      "users": 96096,
+      "sellers": 3095,
+      "products": 32951,
+      "orders": 98067,
+      "order_items": 111129,
+      "order_payments": 102429,
+      "order_status_events": 98067,
+      "order_liabilities": 0,
+      "schema_migrations": 5
+    }
+  },
+  "ledger_mismatches": 0,
+  "boundary": "Local PostgreSQL16 fresh-database logical restore including migration005; existing cluster roles; excludes new-host provisioning, API cutover and production scheduling."
+}

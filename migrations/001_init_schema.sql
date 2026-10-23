@@ -1,3 +1,8 @@
+-- ============================================================================
+-- 001_init_schema.sql
+-- Description: Core 3NF Relational Schema for Olist E-commerce
+-- ============================================================================
+
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- 1. USERS TABLE
@@ -34,6 +39,7 @@ CREATE TABLE IF NOT EXISTS products (
 CREATE TABLE IF NOT EXISTS orders (
     order_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES users(user_id) ON DELETE RESTRICT,
+    customer_token UUID NOT NULL,
     status VARCHAR(32) NOT NULL CHECK (status IN ('delivered', 'shipped', 'processing', 'canceled', 'unavailable', 'invoiced', 'approved', 'created')),
     purchase_timestamp TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     approved_at TIMESTAMPTZ,
@@ -42,7 +48,7 @@ CREATE TABLE IF NOT EXISTS orders (
     estimated_delivery_date TIMESTAMPTZ
 );
 
--- 5. ORDER ITEMS TABLE
+-- 5. ORDER ITEMS TABLE (Weak Entity)
 CREATE TABLE IF NOT EXISTS order_items (
     order_id UUID NOT NULL REFERENCES orders(order_id) ON DELETE CASCADE,
     order_item_id SMALLINT NOT NULL CHECK (order_item_id > 0),
@@ -54,7 +60,7 @@ CREATE TABLE IF NOT EXISTS order_items (
     PRIMARY KEY (order_id, order_item_id)
 );
 
--- 6. ORDER PAYMENTS TABLE
+-- 6. ORDER PAYMENTS TABLE (Weak Entity)
 CREATE TABLE IF NOT EXISTS order_payments (
     order_id UUID NOT NULL REFERENCES orders(order_id) ON DELETE CASCADE,
     payment_sequential SMALLINT NOT NULL CHECK (payment_sequential > 0),

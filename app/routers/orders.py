@@ -1,111 +1,36 @@
 from uuid import UUID
-from fastapi import APIRouter, HTTPException, status
-from psycopg import Error as PostgresError
+from fastapi import APIRouter, Depends, HTTPException
 from psycopg.types.json import Jsonb
-
+from app.auth import current_buyer
 from app.db import get_db_connection
-from app.schemas.order import (
-    OrderCancelResponse,
-    OrderCreateRequest,
-    OrderCreateResponse,
-)
+from app.schemas.order import OrderCancelRequest, OrderCancelResponse, OrderCreateRequest, OrderCreateResponse
 
-router = APIRouter(prefix="/api/v1/orders", tags=["Orders"])
+router = APIRouter(prefix='/api/v1/orders', tags=['Orders'])
 
-
-@router.post(
-    "/checkout",
-    response_model=OrderCreateResponse,
-    status_code=status.HTTP_201_CREATED,
-    summary="Execute atomic order checkout",
-)
-async def checkout_order(payload: OrderCreateRequest):
-    # Pass Python lists directly into Jsonb wrapper to prevent double JSON serialization
-    items_list = [item.model_dump(mode="json") for item in payload.items]
-    payments_list = [payment.model_dump(mode="json") for payment in payload.payments]
-
+@router.post('/checkout', response_model=OrderCreateResponse, status_code=201)
+async def checkout_order(payload: OrderCreateRequest, buyer: UUID = Depends(current_buyer)):
+    if payload.user_id != buyer:
+        raise HTTPException(403, 'Buyer identity does not match authenticated subject')
     async with get_db_connection() as conn:
         async with conn.cursor() as cur:
-            try:
-                await cur.execute(
-                    """
-                    CALL sp_place_order(
-                        %s::UUID,
-                        %s::TIMESTAMPTZ,
-                        %s::JSONB,
-                        %s::JSONB,
-                        NULL, NULL, NULL
-                    );
-                    """,
-                    (
-                        str(payload.user_id),
-                        payload.estimated_delivery_date,
-                        Jsonb(items_list),
-                        Jsonb(payments_list),
-                    ),
-                )
+            await cur.execute("""CALL sp_place_order(%s::UUID, %s::UUID, %s::TIMESTAMPTZ,
+                %s::JSONB, %s::JSONB, NULL, NULL, NULL);""", (
+                str(buyer), str(payload.customer_token), payload.estimated_delivery_date,
+                Jsonb([item.model_dump(mode='json') for item in payload.items]),
+                Jsonb([payment.model_dump(mode='json') for payment in payload.payments])))
+            result = await cur.fetchone()
+            if result is None:
+                raise HTTPException(500, 'Checkout returned no result')
+            return OrderCreateResponse(order_id=result[0], total_amount=result[1], status=result[2])
 
-                result = await cur.fetchone()
-                if not result:
-                    raise HTTPException(
-                        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                        detail="Failed to retrieve transaction output from database procedure.",
-                    )
-
-                p_order_id, p_total_amount, p_status = result
-
-                return OrderCreateResponse(
-                    order_id=p_order_id, total_amount=p_total_amount, status=p_status
-                )
-
-            except PostgresError as db_err:
-                error_msg = str(db_err).strip()
-
-                if db_err.sqlstate in ("23503", "22023", "23514"):
-                    raise HTTPException(
-                        status_code=status.HTTP_400_BAD_REQUEST,
-                        detail=f"Validation Error: {error_msg}",
-                    )
-                elif db_err.sqlstate == "P0001":
-                    raise HTTPException(
-                        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                        detail=f"Ledger Imbalance: {error_msg}",
-                    )
-                else:
-                    raise HTTPException(
-                        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                        detail=f"Database Execution Error: {error_msg}",
-                    )
-
-
-@router.post(
-    "/{order_id}/cancel",
-    response_model=OrderCancelResponse,
-    status_code=status.HTTP_200_OK,
-    summary="Cancel active order",
-)
-async def cancel_order(order_id: UUID):
+@router.post('/{order_id}/cancel', response_model=OrderCancelResponse)
+async def cancel_order(order_id: UUID, payload: OrderCancelRequest, buyer: UUID = Depends(current_buyer)):
     async with get_db_connection() as conn:
         async with conn.cursor() as cur:
-            try:
-                await cur.execute("CALL sp_cancel_order(%s::UUID);", (str(order_id),))
-
-                return OrderCancelResponse(
-                    order_id=order_id,
-                    status="canceled",
-                    message=f"Order {order_id} successfully canceled.",
-                )
-
-            except PostgresError as db_err:
-                error_msg = str(db_err).strip()
-
-                if db_err.sqlstate == "22023":
-                    raise HTTPException(
-                        status_code=status.HTTP_400_BAD_REQUEST,
-                        detail=f"Cancellation Guard Error: {error_msg}",
-                    )
-                else:
-                    raise HTTPException(
-                        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                        detail=f"Database Execution Error: {error_msg}",
-                    )
+            await cur.execute('SELECT user_id FROM orders WHERE order_id = %s', (order_id,))
+            owner = await cur.fetchone()
+            if owner is None or owner[0] != buyer:
+                raise HTTPException(404, 'Order not found')
+            await cur.execute('CALL sp_cancel_order(%s::UUID, %s::TEXT, %s::UUID)',
+                (order_id, payload.reason, buyer))
+    return OrderCancelResponse(order_id=order_id, message='Order successfully canceled')

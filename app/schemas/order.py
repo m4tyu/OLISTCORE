@@ -1,49 +1,60 @@
-from datetime import datetime
 from decimal import Decimal
-from typing import List, Optional
+from typing import Annotated, Literal
 from uuid import UUID
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
-# ----------------------------------------------------------------------------
-# 1. INNER PAYLOAD SCHEMAS (Items inside the JSON Arrays)
-# ----------------------------------------------------------------------------
+Money = Annotated[Decimal, Field(ge=Decimal('0'), max_digits=10, decimal_places=2)]
+Sequence = Annotated[int, Field(ge=1, le=32767)]
+PaymentType = Literal['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']
 
-class OrderItemSchema(BaseModel):
-    order_item_id: int = Field(..., ge=1, description="Line item sequence number (1, 2, 3...)")
-    product_id: UUID = Field(..., description="Canonical product UUID")
-    seller_id: UUID = Field(..., description="Canonical seller UUID")
-    shipping_limit_date: Optional[datetime] = Field(None, description="Optional shipping deadline")
-    price: Decimal = Field(..., ge=0.00, decimal_places=2, description="Item price (must be >= 0.00)")
-    freight_value: Decimal = Field(..., ge=0.00, decimal_places=2, description="Freight cost (must be >= 0.00)")
+class Payload(BaseModel):
+    model_config = ConfigDict(extra='forbid')
 
-class OrderPaymentSchema(BaseModel):
-    payment_sequential: int = Field(..., ge=1, description="Payment sequence index (1, 2...)")
-    payment_type: str = Field(..., min_length=1, max_length=32, description="Payment method (e.g., credit_card)")
-    payment_installments: int = Field(..., ge=1, description="Number of installments (must be >= 1)")
-    payment_value: Decimal = Field(..., gt=0.00, decimal_places=2, description="Payment value (must be > 0.00)")
+class OrderItemSchema(Payload):
+    order_item_id: Sequence
+    product_id: UUID
+    seller_id: UUID
+    shipping_limit_date: AwareDatetime | None = None
+    price: Money
+    freight_value: Money
 
+class OrderPaymentSchema(Payload):
+    payment_sequential: Sequence
+    payment_type: PaymentType
+    payment_installments: Sequence
+    payment_value: Money
 
-# ----------------------------------------------------------------------------
-# 2. REQUEST SCHEMAS (Root Payload Sent by the Client)
-# ----------------------------------------------------------------------------
+class OrderCreateRequest(Payload):
+    user_id: UUID
+    customer_token: UUID
+    estimated_delivery_date: AwareDatetime
+    items: list[OrderItemSchema] = Field(min_length=1, max_length=1000)
+    payments: list[OrderPaymentSchema] = Field(min_length=1, max_length=100)
 
-class OrderCreateRequest(BaseModel):
-    user_id: UUID = Field(..., description="Canonical buyer UUID")
-    estimated_delivery_date: datetime = Field(..., description="Estimated delivery timestamp")
-    items: List[OrderItemSchema] = Field(..., min_length=1, description="Array of purchased items")
-    payments: List[OrderPaymentSchema] = Field(..., min_length=1, description="Array of payment entries")
+    @model_validator(mode='after')
+    def unique_sequences(self):
+        for entries, key in [(self.items, 'order_item_id'), (self.payments, 'payment_sequential')]:
+            values = [getattr(entry, key) for entry in entries]
+            if len(values) != len(set(values)):
+                raise ValueError(f'Duplicate {key}')
+        return self
 
+class OrderCancelRequest(Payload):
+    reason: str = Field(min_length=1, max_length=500)
 
-# ----------------------------------------------------------------------------
-# 3. RESPONSE SCHEMAS (JSON Sent Back to the Client)
-# ----------------------------------------------------------------------------
+    @model_validator(mode='after')
+    def nonblank_reason(self):
+        self.reason = self.reason.strip()
+        if not self.reason:
+            raise ValueError('Cancellation reason must not be blank')
+        return self
 
 class OrderCreateResponse(BaseModel):
-    order_id: UUID = Field(..., description="Generated order UUID returned from sp_place_order")
-    total_amount: Decimal = Field(..., description="Calculated total order amount")
-    status: str = Field(..., description="Transaction status (e.g., COMMITTED)")
+    order_id: UUID
+    total_amount: Decimal
+    status: str
 
 class OrderCancelResponse(BaseModel):
-    order_id: UUID = Field(..., description="Canceled order UUID")
-    status: str = Field(default="canceled", description="Updated order status")
-    message: str = Field(..., description="Human-readable status message")
+    order_id: UUID
+    status: str = 'canceled'
+    message: str

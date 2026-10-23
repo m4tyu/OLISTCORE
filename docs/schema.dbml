@@ -1,40 +1,5 @@
-Project olist_ecommerce {
+Project olistcore {
   database_type: 'PostgreSQL'
-  Note: 'Olist E-Commerce Core Database Schema'
-}
-
-Table users {
-  user_id uuid [pk]
-  customer_zip_code_prefix char(5) [not null]
-  customer_city varchar(64) [not null]
-  customer_state char(2) [not null]
-}
-
-Table sellers {
-  seller_id uuid [pk]
-  seller_zip_code_prefix char(5) [not null]
-  seller_city varchar(64) [not null]
-  seller_state char(2) [not null]
-}
-
-Table products {
-  product_id uuid [pk]
-  product_category_name varchar(64) [null]
-  product_weight_g integer [null]
-  product_length_cm integer [null]
-  product_height_cm integer [null]
-  product_width_cm integer [null]
-}
-
-Table orders {
-  order_id uuid [pk]
-  user_id uuid [not null]
-  order_status varchar(20) [not null]
-  order_purchase_timestamp timestamptz [not null]
-  order_approved_at timestamptz [null]
-  order_delivered_carrier_date timestamptz [null]
-  order_delivered_customer_date timestamptz [null]
-  order_estimated_delivery_date timestamptz [not null]
 }
 
 Table order_items {
@@ -42,32 +7,116 @@ Table order_items {
   order_item_id smallint [not null]
   product_id uuid [not null]
   seller_id uuid [not null]
-  shipping_limit_date timestamptz [not null]
+  shipping_limit_date timestamptz
   price numeric(10,2) [not null]
   freight_value numeric(10,2) [not null]
-
-  Indexes {
+  indexes {
     (order_id, order_item_id) [pk]
-    product_id [name: 'idx_order_items_product']
-    seller_id [name: 'idx_order_items_seller']
+    (product_id) [name: 'idx_order_items_product_id']
+    (seller_id) [name: 'idx_order_items_seller_id']
   }
+  Note: 'price <> \'NaN\'::numeric AND freight_value <> \'NaN\'::numeric; freight_value >= 0.00; order_item_id > 0; price >= 0.00'
+}
+
+Table order_liabilities {
+  order_id uuid [not null]
+  payment_sequential smallint [not null]
+  amount numeric(10,2) [not null]
+  status text [not null]
+  voided_at timestamptz
+  indexes {
+    (order_id, payment_sequential) [pk]
+  }
+  Note: 'amount <> \'NaN\'::numeric; amount >= 0::numeric; (status = \'voided\'::text) = (voided_at IS NOT NULL); status = ANY (ARRAY[\'pending\'::text, \'settled\'::text, \'voided\'::text])'
 }
 
 Table order_payments {
   order_id uuid [not null]
   payment_sequential smallint [not null]
-  payment_type varchar(20) [not null]
+  payment_type varchar(32) [not null]
   payment_installments smallint [not null]
   payment_value numeric(10,2) [not null]
-
-  Indexes {
+  indexes {
     (order_id, payment_sequential) [pk]
+    (payment_type) [name: 'idx_order_payments_payment_type']
+  }
+  Note: 'payment_value <> \'NaN\'::numeric; payment_installments >= 1; payment_sequential > 0; payment_type::text = ANY (ARRAY[\'credit_card\'::character varying, \'boleto\'::character varying, \'voucher\'::character varying, \'debit_card\'::character varying, \'not_defined\'::character varying]::text[]); payment_value >= 0.00'
+}
+
+Table order_status_events {
+  event_id bigint [pk, not null]
+  order_id uuid [not null]
+  old_status varchar(32)
+  new_status varchar(32) [not null]
+  changed_at timestamptz [not null]
+  reason text
+  actor_user_id uuid
+  database_actor text [not null]
+  indexes {
+    (order_id, changed_at, event_id) [name: 'idx_order_events_history']
   }
 }
 
-// Relationships
-Ref: orders.user_id > users.user_id [delete: restrict]
-Ref: order_items.order_id > orders.order_id [delete: cascade]
+Table orders {
+  order_id uuid [pk, not null]
+  user_id uuid [not null]
+  customer_token uuid [not null]
+  status varchar(32) [not null]
+  purchase_timestamp timestamptz [not null]
+  approved_at timestamptz
+  delivered_carrier_date timestamptz
+  delivered_customer_date timestamptz
+  estimated_delivery_date timestamptz
+  indexes {
+    (user_id, purchase_timestamp, order_id) [name: 'idx_orders_profile_history']
+    (user_id) [name: 'idx_orders_user_id']
+  }
+  Note: 'status::text = ANY (ARRAY[\'delivered\'::character varying, \'shipped\'::character varying, \'processing\'::character varying, \'canceled\'::character varying, \'unavailable\'::character varying, \'invoiced\'::character varying, \'approved\'::character varying, \'created\'::character varying]::text[])'
+}
+
+Table products {
+  product_id uuid [pk, not null]
+  category_name varchar(64)
+  name_length integer
+  description_length integer
+  photos_qty integer
+  weight_g integer
+  length_cm integer
+  height_cm integer
+  width_cm integer
+  Note: 'description_length >= 0; height_cm > 0; length_cm > 0; name_length >= 0; photos_qty >= 0; weight_g > 0; width_cm > 0'
+}
+
+Table schema_migrations {
+  name text [pk, not null]
+  checksum text [not null]
+  applied_at timestamptz [not null]
+}
+
+Table sellers {
+  seller_id uuid [pk, not null]
+  zip_code_prefix char(5)
+  city varchar(64)
+  state char(2)
+  Note: 'state ~ \'^[A-Z]{2}$\'::text; zip_code_prefix ~ \'^[0-9]{5}$\'::text'
+}
+
+Table users {
+  user_id uuid [pk, not null]
+  user_unique_id varchar(64) [unique]
+  zip_code_prefix char(5)
+  city varchar(64)
+  state char(2)
+  indexes {
+  }
+  Note: 'state ~ \'^[A-Z]{2}$\'::text; zip_code_prefix ~ \'^[0-9]{5}$\'::text'
+}
+
+Ref: order_items.order_id > orders.order_id [delete: restrict]
 Ref: order_items.product_id > products.product_id [delete: restrict]
 Ref: order_items.seller_id > sellers.seller_id [delete: restrict]
-Ref: order_payments.order_id > orders.order_id [delete: cascade]
+Ref: order_liabilities.(order_id, payment_sequential) > order_payments.(order_id, payment_sequential) [delete: restrict]
+Ref: order_payments.order_id > orders.order_id [delete: restrict]
+Ref: order_status_events.actor_user_id > users.user_id [delete: restrict]
+Ref: order_status_events.order_id > orders.order_id [delete: restrict]
+Ref: orders.user_id > users.user_id [delete: restrict]

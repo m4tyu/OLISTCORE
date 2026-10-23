@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary & Problem Background
 The current retail platform infrastructure processes over 100,000 multi-vendor commercial orders recorded across flat CSV files. The legacy setup exhibits three critical operational deficiencies:
-* **Reporting Latency & Lockup:** Generating multi-vendor monthly gross merchandise value (GMV) and regional sales reports takes >8 seconds due to repeated full table scans across unindexed data.
+* **Reporting Latency & Lockup:** Unindexed marketplace reporting motivates the performance targets below; no measured >8-second baseline is asserted.
 * **Data Inconsistency & Orphan Risk:** No foreign key enforcement exists between customer orders, multiple line items, and varied split-payment records.
 * **Identifier Duplication:** Customers are duplicated per transaction due to per-order tokenization (`customer_id` vs canonical `customer_unique_id`), preventing unified customer lifetime value calculations.
 
@@ -31,9 +31,9 @@ The relational engine must strictly fulfill the following transactional and busi
 Technical performance, data durability, and integrity benchmarks:
 
 * **NFR-01 (OLTP Point-Lookup SLA):** Single-row index lookups (order status or customer profile) must resolve in **$\le$ 10ms** at $P_{95}$.
-* **NFR-02 (Analytical Reporting SLA):** 4-way joins across 100k+ rows (`orders`, `order_items`, `payments`, `sellers`) must execute in **$\le$ 200ms** after index tuning.
+* **NFR-02 (Analytical Reporting SLA):** 4-way joins across 100k+ rows (`orders`, `order_items`, `order_payments`, `sellers`) must execute in **$\le$ 200ms** after index tuning.
 * **NFR-03 (Financial Precision):** Zero floating-point rounding drift by mandating `NUMERIC(10, 2)` across all monetary columns (`price`, `freight_value`, `payment_value`).
-* **NFR-04 (Referential Integrity):** Zero tolerance for orphaned records via strict foreign key constraints (`ON DELETE RESTRICT` for orders/financials, `ON DELETE CASCADE` for item logs).
+* **NFR-04 (Referential Integrity):** Zero tolerance for orphaned records via strict foreign key constraints (`ON DELETE RESTRICT` for order/financial references; order headers retained and cancellation used instead of deletion).
 * **NFR-05 (ACID Concurrency):** Multi-statement transactions execute under `READ COMMITTED` isolation via PostgreSQL's native MVCC.
 * **NFR-06 (Disaster Recovery Targets):** Recovery Point Objective (RPO) $\le$ 1 hour; Recovery Time Objective (RTO) $\le$ 10 minutes via automated logical dump scripts.
 
@@ -53,3 +53,7 @@ Technical performance, data durability, and integrity benchmarks:
 * Ingestion of raw GPS geolocation datasets (`olist_geolocation_dataset.csv`, ~1M rows).
 * Live third-party payment gateway integration (mocked via historical dataset).
 * Full-text search engine integration for free-text product reviews.
+
+## Implementation decisions (2026-10-23)
+
+Generated internal UUIDs preserve source identity in user_unique_id. Python ingestion is canonical; legacy staging SQL is archived. Historical unbalanced/incomplete orders are quarantined, not rewritten. Cancellation records reason/actor/time and voids pending demonstration liabilities while retaining financial allocations. Refunds, chargebacks, inventory, commissions and account balances remain undefined/out of scope. SLAs and RPO/RTO remain acceptance targets; see the dated changelog for actual evidence.

@@ -1,0 +1,50 @@
+{
+  "run_id": "c3170f95-49e1-4e09-b1f3-794b423ca194",
+  "source_counts": {
+    "customers": 99441,
+    "orders": 99441,
+    "items": 112650,
+    "payments": 103886,
+    "products": 32951,
+    "sellers": 3095
+  },
+  "accepted_counts": {
+    "users": 96096,
+    "sellers": 3095,
+    "products": 32951,
+    "orders": 98067,
+    "order_items": 111129,
+    "order_payments": 102429
+  },
+  "event_counts": {
+    "normalized": 1844,
+    "rejected": 4352
+  },
+  "reason_counts": {
+    "unknown_name_length": 610,
+    "unknown_description_length": 610,
+    "unknown_photos_qty": 610,
+    "unknown_weight_g": 6,
+    "unknown_length_cm": 2,
+    "unknown_height_cm": 2,
+    "unknown_width_cm": 2,
+    "invalid_order_date": 17,
+    "orphan_order": 40,
+    "invalid_shipping_date": 6,
+    "zero_installments_to_one": 2,
+    "ledger_mismatch": 576,
+    "missing_financial_side": 775,
+    "rejected_child_or_duplicate_order": 6,
+    "parent_order_quarantined": 2932
+  },
+  "status": "loaded",
+  "inserted_counts": {
+    "users": 0,
+    "sellers": 0,
+    "products": 0,
+    "orders": 0,
+    "order_items": 0,
+    "order_payments": 0
+  },
+  "elapsed_seconds": 83.963
+}

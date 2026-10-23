@@ -1,0 +1,146 @@
+[
+  {
+    "files": ".gitignore",
+    "change": "Rebuilt as clean UTF-8/LF; removed mixed encoding, duplicate template rules; verified secrets/data/environments remain ignored."
+  },
+  {
+    "files": ".env (local only) / .env.example",
+    "change": "Disabled local DEBUG while preserving existing credentials; added a secret-free configuration template."
+  },
+  {
+    "files": "requirements.txt / requirements-dev.txt / requirements-lock.txt / requirements-docs.txt",
+    "change": "Declared ingestion, JWT and test dependencies; captured exact tested development versions; separated optional PDF tooling."
+  },
+  {
+    "files": "docker-compose.yml",
+    "change": "Loopback-only PostgreSQL port; environment-provided bootstrap credentials; explicit migrations replace automatic initialization SQL."
+  },
+  {
+    "files": "app/config.py",
+    "change": "Required secret password, safe conninfo construction, pool bounds, DEBUG false, JWT settings and minimum secret length."
+  },
+  {
+    "files": "app/auth.py",
+    "change": "Verified HS256 signature, expiry, issuer, audience and UUID subject; fails closed without signing configuration."
+  },
+  {
+    "files": "app/schemas/order.py",
+    "change": "Added customer_token and cancellation reason; Decimal/SMALLINT bounds, aware dates, supported tenders, unique sequences and bounded arrays."
+  },
+  {
+    "files": "app/routers/orders.py",
+    "change": "Fixed five-input checkout call; authenticated buyer matching; ownership-constrained cancellation with reason and actor."
+  },
+  {
+    "files": "app/routers/profiles.py",
+    "change": "Added authenticated source-identity profile lookup using one SQL query constrained to the buyer."
+  },
+  {
+    "files": "app/db.py",
+    "change": "Waits for connections at startup; bounded acquisition, cleanup on failure and pool reset on shutdown."
+  },
+  {
+    "files": "app/main.py",
+    "change": "Safe SQLSTATE-to-HTTP mapping; unexpected DB details withheld; real readiness; guaranteed shutdown cleanup."
+  },
+  {
+    "files": "app/middleware.py",
+    "change": "Enforced a 1 MiB body limit before JSON parsing, including chunked requests."
+  },
+  {
+    "files": "olist_cleaner.py",
+    "change": "Separated preparation, audit and loading; string-preserving CSV parsing, UUID/FK validation, deterministic addresses, Decimal reconciliation, whole-order quarantine, insert-only idempotent loading and CLI."
+  },
+  {
+    "files": "test_cleaner.py",
+    "change": "Replaced false-positive smoke test with a compatibility launcher for assertion-based tests."
+  },
+  {
+    "files": "migrations/003_audit_and_contracts.sql",
+    "change": "Forward migration for retention, audit events, pending liabilities, updated secure procedures, cancellation SQLSTATEs, role grants and obsolete-overload removal."
+  },
+  {
+    "files": "migrations/004_profile_index.sql",
+    "change": "Added profile-history composite index and honest baseline events for preexisting orders."
+  },
+  {
+    "files": "migrations/005_financial_and_audit_guards.sql",
+    "change": "Rejected numeric NaN at table level; protected audit-trigger privileges; revoked direct importer audit writes."
+  },
+  {
+    "files": "queries/customer_profile.sql",
+    "change": "Buyer history, status and lifetime allocated spend without multiplying split payments."
+  },
+  {
+    "files": "queries/seller_analytics.sql",
+    "change": "Four-table monthly seller workload with payment-key deduplication; count distinct orders and exact GMV/freight totals."
+  },
+  {
+    "files": "scripts/migrate.py",
+    "change": "Atomic checksum-tracked forward migrations with advisory lock and explicit legacy-adoption option."
+  },
+  {
+    "files": "scripts/benchmark.py",
+    "change": "Repeated JSON EXPLAIN ANALYZE/BUFFERS, sample series and P95 reporting without invented baseline claims."
+  },
+  {
+    "files": "scripts/export_dbml.py / docs/schema.dbml",
+    "change": "Generated the physical diagram from the migrated database including audit, liabilities, checks and relationships."
+  },
+  {
+    "files": "scripts/serve.py / scripts/dev_token.py",
+    "change": "Windows selector-loop server launcher and short-lived local demonstration JWT helper."
+  },
+  {
+    "files": "scripts/backup.ps1 / scripts/restore.ps1",
+    "change": "Custom-format logical archives, validation/checksum/retention and bounded empty-target transactional restores."
+  },
+  {
+    "files": "scripts/register_backup_task.ps1 / scripts/grants.sql",
+    "change": "Optional 30-minute task registration and repeatable role grants after no-privileges restore. Scheduler not installed."
+  },
+  {
+    "files": "tests/conftest.py / tests/test_cleaner.py",
+    "change": "Isolated valid CSV fixtures; dirty-input, money, identity, date, geography, quarantine and failure-propagation regressions."
+  },
+  {
+    "files": "tests/test_api.py",
+    "change": "Authentication, validation, checkout contract, error redaction, body limit, readiness, profile and startup-cleanup coverage."
+  },
+  {
+    "files": "tests/test_postgres.py",
+    "change": "Real migrations/checkout, atomicity, cancellation states, liabilities, retention, role restrictions, repeated import, HTTP lifecycle and two-session concurrency tests."
+  },
+  {
+    "files": "pytest.ini / .github/workflows/tests.yml",
+    "change": "Declared test collection/marker and added PostgreSQL CI workflow. Remote CI was not executed in this session."
+  },
+  {
+    "files": "tests/verify_transactions.sql",
+    "change": "Kept legacy happy-path verification; corrected notice that previously overstated concurrency proof."
+  },
+  {
+    "files": "README.md / docs/01_business_requirements.md",
+    "change": "Documented reproducible setup and mapped retention/identity decisions to requirements without unsupported SLA claims."
+  },
+  {
+    "files": "docs/02_technical_specification.md / archive/02_technical_specification_pre_review.md",
+    "change": "Replaced stale contracts and normalization claims; preserved prior specification as explicitly superseded."
+  },
+  {
+    "files": "docs/05_python_ingestion.md / docs/06_operations_runbook.md",
+    "change": "Published ingestion decisions and fresh/legacy deployment, JWT, role, backup, recovery and rollback instructions."
+  },
+  {
+    "files": "docs/07_change_log_2026-10-23.md / docs/change_manifest.json",
+    "change": "Linear-ready implementation record and machine-readable file-level change manifest."
+  },
+  {
+    "files": "docs/verification/2026-10-23/",
+    "change": "Six non-secret evidence files: unit/integration JUnit, full-load/rerun counts, query plans/samples, before/after comparison and recovery verification."
+  },
+  {
+    "files": "scripts/build_change_pdf.py / output/pdf/OLISTCORE_Change_Report_2026-10-23.pdf",
+    "change": "Reproducible PDF builder and rendered change report for manual Linear attachment."
+  }
+]

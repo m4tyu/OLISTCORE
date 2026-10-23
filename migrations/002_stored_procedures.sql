@@ -1,10 +1,11 @@
 -- ============================================================================
--- STORED PROCEDURES FOR OLIST E-COMMERCE CORE
--- Work Package 3: Production-Grade Transactional Logic with Enterprise Validation
+-- 002_stored_procedures.sql
+-- Description: Production-Grade Transactional Logic with Enterprise Validation
 -- ============================================================================
 
 CREATE OR REPLACE PROCEDURE sp_place_order(
     IN  p_user_id                   UUID,
+    IN  p_customer_token            UUID,
     IN  p_estimated_delivery_date   TIMESTAMPTZ,
     IN  p_items                     JSONB,
     IN  p_payments                  JSONB,
@@ -33,7 +34,17 @@ BEGIN
             USING ERRCODE = '23503';
     END IF;
 
-    -- 2. Payload Structure Guards
+    -- 2. Payload & Parameter Structure Guards
+    IF p_estimated_delivery_date IS NULL THEN
+        RAISE EXCEPTION 'MISSING_DATE: Estimated delivery date must be provided.'
+            USING ERRCODE = '22023';
+    END IF;
+
+    IF p_customer_token IS NULL THEN
+        RAISE EXCEPTION 'MISSING_TOKEN: Customer session token is required.'
+            USING ERRCODE = '22023';
+    END IF;
+
     IF p_items IS NULL OR jsonb_typeof(p_items) <> 'array' OR jsonb_array_length(p_items) = 0 THEN
         RAISE EXCEPTION 'EMPTY_CART: Order checkout requires a non-empty array of items.'
             USING ERRCODE = '22023';
@@ -72,7 +83,7 @@ BEGIN
     -- 4. Set-Based Payment Validation and Aggregation
     SELECT 
         COALESCE(SUM(p.payment_value), 0.00),
-        COUNT(*) FILTER (WHERE p.payment_value <= 0.00 OR p.payment_installments < 1 OR p.payment_sequential < 1)
+        COUNT(*) FILTER (WHERE p.payment_value < 0.00 OR p.payment_installments < 1 OR p.payment_sequential < 1)
     INTO 
         v_total_settled,
         v_invalid_payments_count
@@ -84,7 +95,7 @@ BEGIN
     );
 
     IF v_invalid_payments_count > 0 THEN
-        RAISE EXCEPTION 'INVALID_PAYMENT_BOUNDS: Payments contain non-positive values, installments < 1, or invalid sequence numbering.'
+        RAISE EXCEPTION 'INVALID_PAYMENT_BOUNDS: Payments contain negative values, installments < 1, or invalid sequence numbering.'
             USING ERRCODE = '23514';
     END IF;
 
@@ -100,16 +111,18 @@ BEGIN
     -- 6. Internal Order UUID Generation
     p_order_id := gen_random_uuid();
 
-    -- 7. Insert Order Header (Updated to Canonical Column Names: status, purchase_timestamp, estimated_delivery_date)
+    -- 7. Insert Order Header
     INSERT INTO orders (
         order_id,
         user_id,
+        customer_token, -- [FIX]: Insert token into table
         status,
         purchase_timestamp,
         estimated_delivery_date
     ) VALUES (
         p_order_id,
         p_user_id,
+        p_customer_token,
         'created',
         CURRENT_TIMESTAMP,
         p_estimated_delivery_date
@@ -170,9 +183,7 @@ END;
 $$;
 
 -- ----------------------------------------------------------------------------
--- 2. PROCEDURE: sp_cancel_order
--- Description: Safely transitions an order to 'canceled' status using 
---              pessimistic row locking to enforce state transition rules.
+-- PROCEDURE: sp_cancel_order
 -- ----------------------------------------------------------------------------
 CREATE OR REPLACE PROCEDURE sp_cancel_order(
     p_order_id UUID
@@ -182,7 +193,7 @@ AS $$
 DECLARE
     v_current_status VARCHAR(32);
 BEGIN
-    -- 1. Pessimistic Row Locking via SELECT FOR UPDATE (Updated to column name: status)
+    -- 1. Pessimistic Row Locking via SELECT FOR UPDATE
     SELECT status INTO v_current_status
     FROM orders
     WHERE order_id = p_order_id
@@ -190,23 +201,27 @@ BEGIN
 
     -- 2. Check if Order Exists
     IF NOT FOUND THEN
+        -- [FIX]: Unique Error Code
         RAISE EXCEPTION 'ORDER_NOT_FOUND: Order with ID % does not exist.', p_order_id
-            USING ERRCODE = '22023';
+            USING ERRCODE = 'P0002'; 
     END IF;
 
-    -- 3. Enforce State Machine Policy
+    -- 3. Enforce State Machine Policy 
     IF v_current_status IN ('shipped', 'delivered') THEN
+        -- [FIX]: Unique Error Code
         RAISE EXCEPTION 'CANNOT_CANCEL: Cannot cancel order %. Order is already in % state.', p_order_id, v_current_status
-            USING ERRCODE = '22023';
+            USING ERRCODE = 'P0003';
     ELSIF v_current_status = 'canceled' THEN
-        RAISE EXCEPTION 'ALREADY_CANCELED: Order % is already canceled.', p_order_id, v_current_status
-            USING ERRCODE = '22023';
+        -- [FIX]: Unique Error Code
+        RAISE EXCEPTION 'ALREADY_CANCELED: Order % is already canceled (Status: %).', p_order_id, v_current_status
+            USING ERRCODE = 'P0004';
     ELSIF v_current_status NOT IN ('created', 'approved', 'invoiced', 'processing') THEN
+        -- [FIX]: Unique Error Code
         RAISE EXCEPTION 'INVALID_STATE: Order % cannot be canceled from current status %.', p_order_id, v_current_status
-            USING ERRCODE = '22023';
+            USING ERRCODE = 'P0005';
     END IF;
 
-    -- 4. Perform Soft Status Update (Updated to column name: status)
+    -- 4. Perform Soft Status Update
     UPDATE orders
     SET status = 'canceled'
     WHERE order_id = p_order_id;
