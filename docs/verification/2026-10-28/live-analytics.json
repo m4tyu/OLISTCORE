@@ -1,0 +1,43 @@
+{
+  "verified_at": "2026-10-27T16:14:54.937007+00:00",
+  "range": {
+    "start": "2018-01-01",
+    "end": "2018-08-31"
+  },
+  "source": "actual_postgresql",
+  "reconciliation": "passed: every seller and observed cohort cell matched independent Python aggregation",
+  "sellers": 2351,
+  "gmv_cents": 727291739,
+  "cohort_buyers": 51393,
+  "repeat_buyers": 1040,
+  "observation_end": "2018-08-31",
+  "cohort_rows": 8,
+  "coverage": {
+    "source": "postgresql",
+    "coverage_start": "2016-09-05",
+    "coverage_end": "2026-10-23",
+    "queried_at": "2026-10-27T16:14:20.945394+00:00",
+    "history_note": "First purchase means first observed eligible purchase in available database history. Current statuses are used."
+  },
+  "performance": {
+    "dashboard_sellers_filtered": {
+      "runs": 20,
+      "p95_ms": 109.881,
+      "min_ms": 84.191,
+      "max_ms": 172.393
+    },
+    "dashboard_cohorts_filtered": {
+      "runs": 20,
+      "p95_ms": 230.485,
+      "min_ms": 177.607,
+      "max_ms": 239.24
+    },
+    "legacy_seller_analytics_full_history": {
+      "runs": 20,
+      "p95_ms": 330.814,
+      "min_ms": 229.282,
+      "max_ms": 342.758
+    }
+  },
+  "persistent_writes": false
+}

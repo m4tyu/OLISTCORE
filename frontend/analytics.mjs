@@ -130,3 +130,17 @@ export function qualityCsv(report) {
     ...report.reasons.map(r=>['actual_local_ingestion_report',report.run_id,report.status,r.reason,r.severity,r.count])]
     .map(row=>row.map(quote).join(',')).join('\r\n');
 }
+
+/** Adjacent rank bands retain all seller GMV; threshold counts still use individual sellers. */
+export function paretoBins(rows,limit=30){
+ if(!Number.isInteger(limit)||limit<1)throw new Error('Invalid Pareto plot limit');
+ const step=Math.ceil(rows.length/limit)||1;
+ const bins=[];
+ for(let start=0;start<rows.length;start+=step){
+  const group=rows.slice(start,start+step),last=group.at(-1),first=group[0];
+  bins.push({...last,firstRank:first.rank,gmvCents:group.reduce((n,r)=>n+r.gmvCents,0),
+   name:group.length===1?first.name:`Ranks ${first.rank}-${last.rank}`,
+   label:group.length===1?(rows.length>20?String(first.rank):first.name.split(' ')[0]):`${first.rank}-${last.rank}`});
+ }
+ return bins;
+}

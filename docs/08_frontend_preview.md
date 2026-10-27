@@ -1,5 +1,7 @@
 # 08 - Analytics dashboard frontend preview
 
+Update on 2026-10-28: [Actual PostgreSQL seller/cohort integration](10_live_analytics.md) supersedes the sample-only integration boundaries below. Overview remains sample-based.
+
 Current extension: [Pareto, cohorts and actual quality reports](09_analytical_views.md). The initial illustrative quality view described below has been replaced; see that document for current behavior.
 
 Date: 2026-10-27. Branch: codex/analytics-dashboard. Phase: local sample-data frontend; live analytics integration is pending.

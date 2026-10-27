@@ -55,3 +55,40 @@ def test_quality_endpoint_accepts_same_origin(preview_url):
 def test_raw_report_routes_are_unavailable(preview_url,path):
     with pytest.raises(HTTPError) as error: urlopen(preview_url+path,timeout=5)
     assert error.value.code==404
+
+
+@pytest.fixture
+def analytics_upstream(monkeypatch):
+    import json
+    from http.server import BaseHTTPRequestHandler
+    captured={}
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            captured['path']=self.path;captured['authorization']=self.headers.get('Authorization')
+            body=json.dumps({'meta':{'source':'postgresql'},'sellers':[],'gmvCents':0}).encode()
+            self.send_response(200);self.end_headers();self.wfile.write(body)
+        def log_message(self,*args):pass
+    server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+    monkeypatch.setattr(PreviewHandler,'api_port',server.server_port)
+    thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+    try:yield captured
+    finally:server.shutdown();server.server_close();thread.join(timeout=5)
+
+def test_analytics_proxy_forwards_only_fixed_route_query_and_header(preview_url,analytics_upstream):
+    import json
+    request=Request(preview_url+'/api/analytics/sellers?start=2018-01-01&end=2018-08-31',headers={'Authorization':'Bearer local-test-token'})
+    with urlopen(request,timeout=5) as response:
+        assert json.load(response)['meta']['source']=='postgresql'
+        assert response.headers['Cache-Control']=='no-store'
+    assert analytics_upstream=={'path':'/api/v1/analytics/sellers?start=2018-01-01&end=2018-08-31','authorization':'Bearer local-test-token'}
+
+@pytest.mark.parametrize('path,headers,code',[
+    ('/api/analytics/sellers',{},401),
+    ('/api/analytics/sellers?url=http://example.com',{'Authorization':'Bearer test'},422),
+    ('/api/analytics/sellers?start=a&start=b',{'Authorization':'Bearer test'},422),
+    ('/api/analytics/orders',{'Authorization':'Bearer test'},404),
+    ('/api/analytics/cohorts',{'Authorization':'Bearer test','Origin':'https://example.com'},403),
+])
+def test_analytics_proxy_rejects_missing_auth_arbitrary_routes_and_origins(preview_url,path,headers,code):
+    with pytest.raises(HTTPError) as error:urlopen(Request(preview_url+path,headers=headers),timeout=5)
+    assert error.value.code==code

@@ -1,5 +1,6 @@
-import { aggregate, comparison, monthlyCsv, validateDataset, validateRange, STATUS_ORDER, sellerPareto, buyerCohorts, qualityCsv } from './analytics.mjs';
+import { aggregate, comparison, monthlyCsv, validateDataset, validateRange, STATUS_ORDER, sellerPareto, buyerCohorts, qualityCsv, paretoBins } from './analytics.mjs';
 import { QualityPanel } from './quality.mjs';
+import { LiveInsights } from './live.mjs';
 
 const paths={
  users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-3.9 M16 3.1a4 4 0 0 1 0 7.8',
@@ -29,10 +30,12 @@ const avatarColors=[['#fff0de','#b96b12'],['#f0ede7','#8d7962'],['#fcebe0','#b77
 const state={data:null,start:'2018-01-01',end:'2018-08-31',chart:'gmv',page:'overview',summary:null,search:'',busy:false};
 const pageInfo={overview:['Overview','Marketplace overview','Your marketplace at a glance. Clear metrics, better decisions.'],sellers:['Seller analytics','Seller analytics','Understand the contributors behind your marketplace performance.'],cohorts:['Buyer cohorts','Do buyers come back?','Explore monthly activity after the first eligible purchase.'],quality:['Data quality','Quality, from the source','Actual ingestion reports, with traceable counts and transparent scope.']};
 let resizeTimer,toastTimer,loadController;
+const live=new LiveInsights(render,()=>{if(!['sellers','cohorts'].includes(state.page))location.hash='sellers';});
+const actualView=()=>live.enabled&&['sellers','cohorts'].includes(state.page);
 
 function announce(message){$('announcement').textContent=message;}
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4000);}
-function datePanel(open){$('date-panel').hidden=!open;$('date-toggle').setAttribute('aria-expanded',String(open));if(open){$('date-start').value=state.start;$('date-end').value=state.end;$('date-error').textContent='';$('date-start').focus();}else $('date-toggle').focus();}
+function datePanel(open){$('date-panel').hidden=!open;$('date-toggle').setAttribute('aria-expanded',String(open));if(open){document.querySelectorAll('[data-preset]').forEach(button=>button.hidden=actualView()&&button.dataset.preset!=='2018');$('date-start').value=state.start;$('date-end').value=state.end;$('date-error').textContent='';$('date-start').focus();}else $('date-toggle').focus();}
 function changeBadge(current,previous,{rate=false,inverse=false}={}){
  if(previous===null||current===null) return '<span class="change-badge neutral">—</span><span>No comparable period</span>';
  if(previous===0&&!rate) return '<span class="change-badge neutral">—</span><span>Prior period was zero</span>';
@@ -76,11 +79,11 @@ function renderChart(){
 function sellerTable(rows,full=false){
  if(!rows.length)return '<div class="no-sellers">No sellers match this search.</div>';
  const total=state.summary.gmvCents;
- return `<table><caption class="sr-only">${full?'All':'Top'} sellers by booked GMV, excluding canceled and unavailable orders</caption><thead><tr><th scope="col">Seller</th>${full?'<th scope="col">State</th>':''}<th scope="col" class="number">Orders</th><th scope="col" class="number">GMV</th>${full?'<th scope="col" class="number">Freight</th>':''}<th scope="col" class="number">Share</th></tr></thead><tbody>${rows.map((seller,i)=>{const colors=avatarColors[i%avatarColors.length],share=total?seller.gmvCents/total:0;return `<tr><td><div class="seller-identity"><span class="seller-avatar" style="background:${colors[0]};color:${colors[1]}">${escape(seller.name.split(' ').map(s=>s[0]).slice(0,2).join(''))}</span><div><strong>${escape(seller.name)}</strong><small>${escape(seller.state)} · Sample seller</small></div></div></td>${full?`<td>${escape(seller.state)}</td>`:''}<td class="number">${number(seller.orderCount)}</td><td class="number gmv-cell">${money(seller.gmvCents)}</td>${full?`<td class="number">${money(seller.freightCents)}</td>`:''}<td><div class="share-cell"><span>${percent(share)}</span><span class="share-track" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,share*100))}%"></i></span></div></td></tr>`;}).join('')}</tbody></table>`;
+ return `<table><caption class="sr-only">${full?'All':'Top'} sellers by booked GMV, excluding canceled and unavailable orders</caption><thead><tr><th scope="col">Seller</th>${full?'<th scope="col">State</th>':''}<th scope="col" class="number">Orders</th><th scope="col" class="number">GMV</th>${full?'<th scope="col" class="number">Freight</th>':''}<th scope="col" class="number">Share</th></tr></thead><tbody>${rows.map((seller,i)=>{const colors=avatarColors[i%avatarColors.length],share=total?seller.gmvCents/total:0;return `<tr><td><div class="seller-identity"><span class="seller-avatar" style="background:${colors[0]};color:${colors[1]}">${escape(seller.name.split(' ').map(s=>s[0]).slice(0,2).join(''))}</span><div><strong>${escape(seller.name)}</strong><small>${escape(seller.state)} · ${actualView()?'PostgreSQL seller':'Sample seller'}</small></div></div></td>${full?`<td>${escape(seller.state)}</td>`:''}<td class="number">${number(seller.orderCount)}</td><td class="number gmv-cell">${money(seller.gmvCents)}</td>${full?`<td class="number">${money(seller.freightCents)}</td>`:''}<td><div class="share-cell"><span>${percent(share)}</span><span class="share-track" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,share*100))}%"></i></span></div></td></tr>`;}).join('')}</tbody></table>`;
 }
 function renderSellers(){
  const rows=state.summary.sellers.filter(s=>(s.name+' '+s.state).toLowerCase().includes(state.search.toLowerCase()));
- $('all-sellers-table').innerHTML=sellerTable(rows,true);$('seller-results').textContent=`${rows.length} of ${state.summary.sellers.length} sellers`;
+ $('all-sellers-table').innerHTML=sellerTable(rows.slice(0,100),true);$('seller-results').textContent=`Showing ${Math.min(100,rows.length)} of ${rows.length} matching sellers (${state.summary.sellers.length} total). CSV includes all matches.`;
 }
 function renderStatuses(summary){
  const total=summary.totalOrders;
@@ -104,6 +107,11 @@ const qualityPanel=new QualityPanel(()=>{
  }
 });
 function updateSource(){
+ if(actualView()){
+  $('source-indicator').innerHTML='<i></i>Actual PostgreSQL';$('source-indicator').classList.add('actual-pill');
+  $('source-message').textContent='Actual PostgreSQL aggregates. Analyst access required; query results are read-only. Overview remains sample-based; Data Quality uses saved ingestion reports.';
+  $('footer-source').textContent='Local development · Actual PostgreSQL query · No database writes';return;
+ }
  const actual=state.page==='quality';
  $('source-indicator').innerHTML=actual?'<i></i>Actual run reports':'<i></i>Sample data';
  $('source-indicator').classList.toggle('actual-pill',actual);
@@ -111,28 +119,35 @@ function updateSource(){
  $('footer-source').innerHTML=actual?'<i></i>Local preview · Actual ingestion summaries · No database writes':'<i></i>Local preview · Synthetic marketplace data · No database writes';
 }
 function renderPareto(){
- const result=sellerPareto(state.summary.sellers);const rows=result.rows;
+ const result=sellerPareto(state.summary.sellers);const rows=paretoBins(result.rows);
+ $('pareto-source-pill').textContent=actualView()?'Actual PostgreSQL':'Sample data';
  if(!rows.length){$('pareto-insight').textContent='No positive eligible seller GMV in this range.';$('pareto-chart').innerHTML='';return;}
- const reached=rows[result.sellersToThreshold-1];
- $('pareto-insight').innerHTML=`<strong>${result.sellersToThreshold} of ${rows.length} sellers</strong><span>generate ${percent(reached.cumulativeShare)} of booked GMV (${percent(result.sellerFraction)} of active positive-GMV sellers).</span>`;
+ const reached=result.rows[result.sellersToThreshold-1];
+ $('pareto-insight').innerHTML=`<strong>${result.sellersToThreshold} of ${result.rows.length} sellers</strong><span>generate ${percent(reached.cumulativeShare)} of booked GMV (${percent(result.sellerFraction)} of active positive-GMV sellers).</span>`;
  const width=Math.max(720,$('pareto-chart').clientWidth),height=285,left=66,right=52,top=22,bottom=50,plotW=width-left-right,plotH=height-top-bottom;
  const highest=rows[0].gmvCents*1.15,step=plotW/rows.length,barW=Math.min(48,step*.58);
- let grid='';for(let i=0;i<=4;i++){const y=top+plotH-i/4*plotH;grid+=`<line x1="${left}" x2="${width-right}" y1="${y}" y2="${y}" class="chart-grid"/><text class="axis-label" x="${left-10}" y="${y+3}" text-anchor="end">R$ ${new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:0}).format(highest*i/4/100)}</text><text class="axis-label" x="${width-right+9}" y="${y+3}">${i*25}%</text>`;}
+ let grid='';for(let i=0;i<=4;i++){const y=top+plotH-i/4*plotH;grid+=`<line x1="${left}" x2="${width-right}" y1="${y}" y2="${y}" class="chart-grid"/><text class="axis-label" x="${left-10}" y="${y+3}" text-anchor="end">R$ ${new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(highest*i/4/100)}</text><text class="axis-label" x="${width-right+9}" y="${y+3}">${i*25}%</text>`;}
  const points=rows.map((row,index)=>({row,x:left+step*(index+.5),y:top+plotH*(1-row.cumulativeShare)}));
- const bars=points.map(({row,x},i)=>{const h=row.gmvCents/highest*plotH;return `<g tabindex="0" role="img" aria-label="${escape(row.name)}: GMV ${money(row.gmvCents)}, cumulative ${percent(row.cumulativeShare)}"><title>${escape(row.name)}: ${money(row.gmvCents)} | Cumulative ${percent(row.cumulativeShare)}</title><rect x="${x-barW/2}" y="${top+plotH-h}" width="${barW}" height="${h}" rx="3" fill="${i<result.sellersToThreshold?'#ff9d29':'#ffd9ac'}"/><text class="axis-label" text-anchor="middle" x="${x}" y="${height-23}">${escape(row.name.split(' ')[0])}</text></g>`;}).join('');
+ const bars=points.map(({row,x},i)=>{const h=row.gmvCents/highest*plotH;return `<g tabindex="0" role="img" aria-label="${escape(row.name)}: GMV ${money(row.gmvCents)}, cumulative ${percent(row.cumulativeShare)}"><title>${escape(row.name)}: ${money(row.gmvCents)} | Cumulative ${percent(row.cumulativeShare)}</title><rect x="${x-barW/2}" y="${top+plotH-h}" width="${barW}" height="${h}" rx="3" fill="${row.firstRank<=result.sellersToThreshold?'#ff9d29':'#ffd9ac'}"/><text class="axis-label" text-anchor="middle" x="${x}" y="${height-23}">${escape(row.label)}</text></g>`;}).join('');
  const path=points.map(({x,y},i)=>`${i?'L':'M'}${x} ${y}`).join(' '),thresholdY=top+plotH*.2;
  $('pareto-chart').innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="group" aria-label="Seller Pareto chart: bars use the left BRL axis; cumulative share uses the right percentage axis">${grid}<line x1="${left}" x2="${width-right}" y1="${thresholdY}" y2="${thresholdY}" stroke="#b5a68e" stroke-dasharray="5 5"/><text class="threshold-label" x="${width-right-3}" y="${thresholdY-7}" text-anchor="end">80%</text>${bars}<path d="${path}" fill="none" stroke="#835326" stroke-width="2.2"/>${points.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="3" fill="white" stroke="#835326" stroke-width="1.6"/>`).join('')}</svg>`;
 }
-function renderCohorts(){
- const result=buyerCohorts(state.data,state.start,state.end);state.cohortSummary=result;
+function renderCohorts(result=buyerCohorts(state.data,state.start,state.end)){
+ state.cohortSummary=result;
+ $('cohort-source-pill').textContent=actualView()?'Actual PostgreSQL':'Sample identities';
+ $('cohort-identity-note').textContent=actualView()?'Buyers use canonical database identities.':'Canonical buyer identities in this preview are synthetic.';
+ $('cohort-history-note').textContent=actualView()?`First observed purchases use database history from ${result.meta.coverage_start||'unknown'}. Follow-up stops at the selected end date or latest available purchase, whichever is earlier. Compare cohorts with equal follow-up windows.`:'First purchase means first observed since January 2017. Repeat-rate comparisons need equal follow-up windows.';
  $('cohort-cutoff').textContent=dateLabel(result.observationEnd);
  const cards=[['Cohort buyers',number(result.buyers)],['Repeat buyers',number(result.repeatBuyers)],['Repeat-buyer rate',percent(result.repeatRate)],['Acquisition cohorts',number(result.rows.length)]];
- $('cohort-kpis').innerHTML=cards.map(([label,value])=>`<article class="kpi-card"><div class="kpi-head">${label}</div><div class="kpi-value">${value}</div><div class="kpi-bottom">Synthetic canonical buyer history</div></article>`).join('');
+ $('cohort-kpis').innerHTML=cards.map(([label,value])=>`<article class="kpi-card"><div class="kpi-head">${label}</div><div class="kpi-value">${value}</div><div class="kpi-bottom">${actualView()?'Actual canonical buyer history':'Synthetic canonical buyer history'}</div></article>`).join('');
  if(!result.rows.length){$('cohort-heatmap').innerHTML='<div class="no-cohorts">No first eligible purchases in this range. Returning activity alone does not create a new acquisition cohort.</div>';return;}
- $('cohort-heatmap').innerHTML=`<table class="cohort-table"><caption class="sr-only">Sample buyer activity by acquisition month and age, observed through ${dateLabel(result.observationEnd)}</caption><thead><tr><th scope="col">First purchase</th><th scope="col" class="number">Buyers</th>${Array.from({length:result.horizon},(_,age)=>`<th scope="col">M${age}</th>`).join('')}</tr></thead><tbody>${result.rows.map(row=>`<tr><th scope="row">${monthLabel(row.month)}</th><td class="number">${number(row.size)}</td>${row.cells.map(cell=>cell.rate===null?'<td class="unobserved"><span title="Not observed yet" aria-label="Not observed yet">—</span></td>':`<td><button class="heatmap-cell" style="background:rgba(255,136,0,${.04+cell.rate*.86});color:${cell.rate>.55?'#fff':'#754c20'}" title="${cell.count} of ${row.size} buyers · ${cell.partial?'partial month':'observed month'}" data-cohort-message="${escape(monthLabel(row.month))}, M${cell.age}: ${cell.count} of ${row.size} buyers (${percent(cell.rate)})${cell.partial?' — partial month':''}" aria-label="${escape(monthLabel(row.month))}, month ${cell.age}: ${cell.count} of ${row.size} buyers, ${percent(cell.rate)}${cell.partial?', partial month':''}">${percent(cell.rate)}${cell.partial?'*':''}</button></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ $('cohort-heatmap').innerHTML=`<table class="cohort-table"><caption class="sr-only">${actualView()?'Actual':'Sample'} buyer activity by acquisition month and age, observed through ${dateLabel(result.observationEnd)}</caption><thead><tr><th scope="col">First purchase</th><th scope="col" class="number">Buyers</th>${Array.from({length:result.horizon},(_,age)=>`<th scope="col">M${age}</th>`).join('')}</tr></thead><tbody>${result.rows.map(row=>`<tr><th scope="row">${monthLabel(row.month)}</th><td class="number">${number(row.size)}</td>${row.cells.map(cell=>cell.rate===null?'<td class="unobserved"><span title="Not observed yet" aria-label="Not observed yet">—</span></td>':`<td><button class="heatmap-cell" style="background:rgba(255,136,0,${.04+cell.rate*.86});color:${cell.rate>.55?'#fff':'#754c20'}" title="${cell.count} of ${row.size} buyers · ${cell.partial?'partial month':'observed month'}" data-cohort-message="${escape(monthLabel(row.month))}, M${cell.age}: ${cell.count} of ${row.size} buyers (${percent(cell.rate)})${cell.partial?' — partial month':''}" aria-label="${escape(monthLabel(row.month))}, month ${cell.age}: ${cell.count} of ${row.size} buyers, ${percent(cell.rate)}${cell.partial?', partial month':''}">${percent(cell.rate)}${cell.partial?'*':''}</button></td>`).join('')}</tr>`).join('')}</tbody></table>`;
  $('cohort-heatmap').querySelectorAll('[data-cohort-message]').forEach(button=>button.addEventListener('click',()=>toast(button.dataset.cohortMessage)));
 }
 function render(){
+ if(actualView()){renderActual();return;}
+ $('analytics-status').textContent=live.enabled?'Actual connection enabled for sellers and cohorts. Overview remains sample; Data Quality uses saved reports.':'Sample mode. Enter an analyst token to query PostgreSQL sellers and cohorts. Tokens stay in tab memory only.';
+ $('loading-state').querySelector('p').textContent='Preparing your sample workspace…';
  if(state.page==='quality'){
   updateSource();$('filter-summary').textContent='Actual ingestion run';$('range-label').textContent='Run-level report';
   $('date-toggle').disabled=true;$('date-toggle').title='Ingestion summaries use run-level scope.';
@@ -163,15 +178,30 @@ function navigate(){
  document.querySelectorAll('[data-page]').forEach(link=>{const active=link.dataset.page===state.page;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
  render();
 }
+function renderActual(){
+ updateSource();$('range-label').textContent=`${dateLabel(state.start)} – ${dateLabel(state.end)}`;
+ $('filter-summary').textContent=state.page==='cohorts'?'First-observed purchase window':'Actual seller purchase window';
+ $('date-toggle').disabled=false;
+ const payload=live.read(state.page,state.start,state.end);
+ $('dashboard-content').hidden=!payload;$('loading-state').hidden=!!payload||!!live.failure;
+ $('loading-state').querySelector('p').textContent='Querying actual PostgreSQL aggregates…';
+ $('error-state').hidden=!live.failure;$('empty-state').hidden=true;$('export-button').disabled=!payload;
+ $('load-error').textContent=live.failure?.message||'';
+ $('analytics-status').textContent=live.failure?.message||(payload?`Actual PostgreSQL · queried ${payload.meta.queried_at} · coverage ${payload.meta.coverage_start||'empty'} through ${payload.meta.coverage_end||'empty'}. Refresh to query again.`:'Loading actual PostgreSQL results. No sample fallback is used.');
+ if(!payload){state.summary=null;state.cohortSummary=null;return;}
+ document.querySelectorAll('.dashboard-page').forEach(page=>page.hidden=page.id!==state.page+'-page');
+ if(state.page==='sellers'){state.summary=payload;renderSellers();renderPareto();}else{state.summary=null;renderCohorts(payload);}
+ announce('Actual PostgreSQL aggregates loaded.');
+}
 async function load(){
  if(state.busy)return;state.busy=true;if(state.page!=='quality'){$('loading-state').hidden=false;$('error-state').hidden=true;$('empty-state').hidden=true;$('dashboard-content').hidden=true;$('export-button').disabled=true;$('date-toggle').disabled=true;}
  loadController=new AbortController();const timeout=setTimeout(()=>loadController.abort(),10000);
- try{const response=await fetch('./fixtures/sample-orders.json',{signal:loadController.signal,cache:'no-store'});if(!response.ok)throw new Error('The sample dataset could not be retrieved.');state.data=validateDataset(await response.json());render();$('export-button').disabled=state.page==='quality'&&!qualityPanel.report;}
+ try{const response=await fetch('./fixtures/sample-orders.json',{signal:loadController.signal,cache:'no-store'});if(!response.ok)throw new Error('The sample dataset could not be retrieved.');state.data=validateDataset(await response.json());render();}
  catch(error){if(state.page==='quality'){announce('Sample charts are unavailable; actual quality reports remain separate.');return;}$('loading-state').hidden=true;$('error-state').hidden=false;$('load-error').textContent=error.name==='AbortError'?'Loading took too long. Check the local server and try again.':error.message;announce('Sample data could not be loaded.');}
  finally{clearTimeout(timeout);state.busy=false;}
 }
 $('date-toggle').addEventListener('click',()=>datePanel($('date-panel').hidden));$('date-cancel').addEventListener('click',()=>datePanel(false));
-$('date-panel').addEventListener('submit',event=>{event.preventDefault();const start=$('date-start').value,end=$('date-end').value;try{validateRange(start,end);aggregate(state.data,start,end);state.start=start;state.end=end;datePanel(false);render();}catch(error){$('date-error').textContent=error.message;}});
+$('date-panel').addEventListener('submit',event=>{event.preventDefault();const start=$('date-start').value,end=$('date-end').value;try{validateRange(start,end);if(!actualView())aggregate(state.data,start,end);state.start=start;state.end=end;datePanel(false);render();}catch(error){$('date-error').textContent=error.message;}});
 document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{const preset=button.dataset.preset;$('date-start').value=preset==='all'?state.data.meta.start:preset==='last6'?'2018-03-01':'2018-01-01';$('date-end').value=state.data.meta.end;$('date-error').textContent='';}));
 document.addEventListener('click',event=>{if(!$('date-panel').hidden&&!event.target.closest('.date-control')){$('date-panel').hidden=true;$('date-toggle').setAttribute('aria-expanded','false');}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('date-panel').hidden)datePanel(false);});
@@ -179,18 +209,19 @@ document.querySelectorAll('[data-chart]').forEach(button=>button.addEventListene
 $('seller-search').addEventListener('input',event=>{state.search=event.target.value;$('global-seller-search').value=event.target.value;renderSellers();});
 $('global-seller-search').addEventListener('keydown',event=>{if(event.key==='Enter'&&state.data){event.preventDefault();state.search=event.target.value.trim();$('seller-search').value=state.search;if(state.page==='sellers')renderSellers();else location.hash='sellers';}});
 $('reset-range').addEventListener('click',()=>{state.start=state.data.meta.start;state.end=state.data.meta.end;render();});
-$('retry-button').addEventListener('click',load);
+$('retry-button').addEventListener('click',()=>{if(actualView()){live.failure=null;live.cache.clear();render();}else load();});
 document.querySelectorAll('[data-open-definitions]').forEach(button=>button.addEventListener('click',()=>$('definitions-dialog').showModal()));
 $('close-definitions').addEventListener('click',()=>$('definitions-dialog').close());
 $('definitions-dialog').addEventListener('click',event=>{if(event.target===$('definitions-dialog')){const rect=event.target.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)event.target.close();}});
 $('export-button').addEventListener('click',()=>{
  if(state.page==='quality'&&!qualityPanel.report)return;
- if(state.page!=='quality'&&!state.summary)return;
- let csv=state.page==='quality'?qualityCsv(qualityPanel.report):monthlyCsv(state.summary);
- if(state.page==='sellers')csv=['data_mode,seller,state,eligible_orders,gmv_brl,allocated_freight_brl',...state.summary.sellers.filter(s=>(s.name+' '+s.state).toLowerCase().includes(state.search.toLowerCase())).map(s=>`sample,${s.name},${s.state},${s.orderCount},${(s.gmvCents/100).toFixed(2)},${(s.freightCents/100).toFixed(2)}`)].join('\r\n');
+ if(state.page==='cohorts'&&!state.cohortSummary)return;
+ if(!['quality','cohorts'].includes(state.page)&&!state.summary)return;
+ let csv=state.page==='quality'?qualityCsv(qualityPanel.report):state.page==='overview'?monthlyCsv(state.summary):'';
+ if(state.page==='sellers')csv=['data_mode,seller,state,eligible_orders,gmv_brl,allocated_freight_brl',...state.summary.sellers.filter(s=>(s.name+' '+s.state).toLowerCase().includes(state.search.toLowerCase())).map(s=>`${actualView()?'postgresql':'sample'},${s.name},${s.state},${s.orderCount},${(s.gmvCents/100).toFixed(2)},${(s.freightCents/100).toFixed(2)}`)].join('\r\n');
  if(state.page==='quality')csv=qualityCsv(qualityPanel.report);
- if(state.page==='cohorts')csv=['data_mode,cohort,buyers,month_age,active_buyers,rate,observed,partial',...state.cohortSummary.rows.flatMap(row=>row.cells.map(cell=>`sample,${row.month},${row.size},${cell.age},${cell.count??''},${cell.rate??''},${cell.rate!==null},${cell.partial}`))].join('\r\n');
- const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=state.page==='quality'?`olistcore-actual-quality-${qualityPanel.report.run_id}.csv`:`olistcore-sample-${state.page}-${state.start}_${state.end}.csv`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(state.page==='quality'?'Actual ingestion event counts exported. Raw records were excluded.':'Sample data exported. This is not a live database report.');
+ if(state.page==='cohorts')csv=['data_mode,cohort,buyers,month_age,active_buyers,rate,observed,partial',...state.cohortSummary.rows.flatMap(row=>row.cells.map(cell=>`${actualView()?'postgresql':'sample'},${row.month},${row.size},${cell.age},${cell.count??''},${cell.rate??''},${cell.rate!==null},${cell.partial}`))].join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=state.page==='quality'?`olistcore-actual-quality-${qualityPanel.report.run_id}.csv`:`olistcore-${actualView()?'postgresql':'sample'}-${state.page}-${state.start}_${state.end}.csv`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast(state.page==='quality'?'Actual ingestion event counts exported. Raw records were excluded.':actualView()?'Actual PostgreSQL aggregates exported.':'Sample data exported. This is not a live database report.');
 });
 window.addEventListener('hashchange',navigate);window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(state.page==='overview'&&state.summary&&!$('overview-page').hidden)renderChart();if(state.page==='sellers'&&state.summary)renderPareto();},120);});
 navigate();load();

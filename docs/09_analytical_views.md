@@ -1,5 +1,7 @@
 # Analytical views - 2026-10-27
 
+Update on 2026-10-28: [Actual PostgreSQL seller/cohort integration](10_live_analytics.md) supersedes the sample-only integration boundaries below. Overview remains sample-based.
+
 ## Sources and workflow
 
 Run `.\venv\Scripts\python.exe scripts/serve_dashboard.py` and open http://127.0.0.1:5173. Restart an older preview server to enable the new report endpoint. No PostgreSQL changes or migration are needed for these views.

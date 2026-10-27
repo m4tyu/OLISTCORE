@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-28",
+  "unit_api_server_tests_passed": 71,
+  "opt_in_postgresql_temp_table_tests_passed": 2,
+  "javascript_tests_passed": 28,
+  "database_and_browser_reconciled": true,
+  "browser": {
+    "actual_sellers": 2351,
+    "sellers_reaching_80_percent": 496,
+    "rendered_rank_bands": 30,
+    "seller_table_visible_rows": 100,
+    "cohort_buyers": 51393,
+    "repeat_buyers": 1040,
+    "future_cells_masked": 60,
+    "csv_data_mode": "postgresql",
+    "invalid_token": "chart hidden, export disabled; no sample fallback",
+    "sample_recovery": "explicit Use sample data button restored labeled sample metrics",
+    "mobile_390px": "no page overflow; heatmap scrolls internally",
+    "console_errors": [],
+    "qa_api_signing": "separate temporary QA signing secret; no production secret or analyst token stored in evidence"
+  },
+  "database_persistent_writes": false,
+  "not_rerun": "20 existing disposable-database integration cases",
+  "known_warning": "Starlette/httpx TestClient deprecation"
+}

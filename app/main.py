@@ -31,6 +31,8 @@ app.add_middleware(BodySizeLimit)
 app.include_router(orders_router)
 from app.routers.profiles import router as profiles_router
 app.include_router(profiles_router)
+from app.routers.analytics import router as analytics_router
+app.include_router(analytics_router)
 
 
 @app.get("/", include_in_schema=False)
@@ -49,6 +51,7 @@ async def database_error(request, exc):
         '23502': (400, 'Required value missing'), '23505': (409, 'Duplicate record'),
         '22023': (400, 'Operation is not allowed'), '22P02': (400, 'Invalid input'),
         '22003': (400, 'Value outside supported range'),
+        '57014': (503, 'Database query timed out'),
         'P0001': (422, 'Payment total does not match order total'), 'P0002': (404, 'Order not found')}
     code, detail = codes.get(exc.sqlstate, (500, 'Database operation failed'))
     if code == 500:
