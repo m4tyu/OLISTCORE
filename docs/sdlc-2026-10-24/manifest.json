@@ -1,0 +1,114 @@
+{
+  "reviewed": "2026-10-24",
+  "timezone": "Asia/Manila",
+  "baseline": "b9ebe6284264beadb1ee4599cc7d567466efc4eb",
+  "projectUrl": "https://linear.app/matthewspace/project/olistcore-openai-assisted-5feb25a4eebe",
+  "documents": [
+    {
+      "file": "00-index.md",
+      "title": "00 — Start Here: OLISTCORE Portfolio and SDLC Index",
+      "id": "4ab06ead-0f63-4cbd-9aa6-636954b20229",
+      "url": "https://linear.app/matthewspace/document/00-start-here-olistcore-portfolio-and-sdlc-index-9184da4e1b14"
+    },
+    {
+      "file": "01-planning.md",
+      "title": "01 — Planning: Scope, Requirements, and Acceptance",
+      "id": "caf03d11-734a-4120-9b48-b72052fef791",
+      "url": "https://linear.app/matthewspace/document/01-planning-scope-requirements-and-acceptance-cc41d9da2691"
+    },
+    {
+      "file": "02-design.md",
+      "title": "02 — Design: Architecture, Contracts, and Security",
+      "id": "c2f9a95a-085e-4442-9fbc-c79515d61f16",
+      "url": "https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0"
+    },
+    {
+      "file": "03-data-model.md",
+      "title": "03 — Data Model: Source Mapping, Tables, and DBML",
+      "id": "ce41207a-4f1e-4dc1-84be-dc00adc9a536",
+      "url": "https://linear.app/matthewspace/document/03-data-model-source-mapping-tables-and-dbml-62726ae64e8b"
+    },
+    {
+      "file": "03a-modeling-normalization.md",
+      "title": "03A — Conceptual, Logical, Physical Models and 1NF–3NF",
+      "id": "a1004137-787b-43e6-a36f-09375779a55b",
+      "url": "https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d"
+    },
+    {
+      "file": "03b-data-dictionary.md",
+      "title": "03B — Data Dictionary: Every Column and Validation Rule",
+      "id": "3f3c0090-4a7a-45a3-8284-dfcf28c9aa68",
+      "url": "https://linear.app/matthewspace/document/03b-data-dictionary-every-column-and-validation-rule-3510e38e3003"
+    },
+    {
+      "file": "04-execution.md",
+      "title": "04 — Execution: Tests, Evidence, and Acceptance Results",
+      "id": "08be9a84-86a4-40b0-b025-8ba717aacb48",
+      "url": "https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971"
+    },
+    {
+      "file": "05-implementation.md",
+      "title": "05 — Implementation: Reproducible Local Setup and Demo",
+      "id": "ecc244f7-880a-4483-af6a-bcf552602a4a",
+      "url": "https://linear.app/matthewspace/document/05-implementation-reproducible-local-setup-and-demo-4b1018dda5e8"
+    },
+    {
+      "file": "06-maintenance.md",
+      "title": "06 — Maintenance: Operations, Recovery, and Change Control",
+      "id": "3433eecc-0659-4afc-82bf-d5200d3ba2ce",
+      "url": "https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d"
+    },
+    {
+      "file": "07-owner-guide.md",
+      "title": "07 — Final Guide: Portfolio, dbdiagram, Miro, and Documentation Upkeep",
+      "id": "245286ba-4765-4fa3-b3a9-ef6d800f83b3",
+      "url": "https://linear.app/matthewspace/document/07-final-guide-portfolio-dbdiagram-miro-and-documentation-upkeep-dabb5195eda3"
+    },
+    {
+      "file": "../sdlc-2026-10-27/08-project-refresh-and-issue-map.md",
+      "title": "08 — Project Refresh, Milestones, and Issue Breakdown",
+      "id": "eec6728d-a5b2-48c5-9286-f40ca12c69bc",
+      "url": "https://linear.app/matthewspace/document/08-project-refresh-milestones-and-issue-breakdown-7a226991f341"
+    },
+    {
+      "file": "../sdlc-2026-10-27/09-sdlc-phase-flows.md",
+      "title": "09 — Planning, Design and Architecture, and Implementation Flows",
+      "id": "9ad506c1-88b7-4cc8-aad1-f1eee315f6e4",
+      "url": "https://linear.app/matthewspace/document/09-planning-design-and-architecture-and-implementation-flows-24962e268dea"
+    }
+  ],
+  "verification": {
+    "currentTargetedTests": 24,
+    "currentWarnings": 1,
+    "pipCheck": "No broken requirements found.",
+    "historicalSuite": 54,
+    "fullCurrentSuite": "Stopped: sandbox socket-pair creation stalled; not accepted as current full-suite evidence.",
+    "currentIntegration": "Not rerun"
+  },
+  "additions": {
+    "reviewed": "2026-10-24",
+    "conceptualLogicalPhysicalModels": true,
+    "normalizationWalkthrough": "Explanatory 1NF/2NF stages; current core schema and code mappings",
+    "dataDictionary": {
+      "tables": 9,
+      "columns": 55
+    }
+  },
+  "updated": "2026-10-27",
+  "issueBreakdown": {
+    "created": "2026-10-27",
+    "milestones": 6,
+    "parents": 12,
+    "children": 49,
+    "existingReviewChildren": 34,
+    "gapChildren": 15,
+    "snapshot": "../sdlc-2026-10-27/linear-issue-map.json",
+    "narrativeRevision": {
+      "date": "2026-10-27",
+      "issues": 61,
+      "localNarratives": "../sdlc-2026-10-27/issue-narratives.md",
+      "previousDescriptions": "../sdlc-2026-10-27/linear-issues-before-narrative-rewrite.json"
+    }
+  },
+  "verificationContext": "Original verification fields refer to October 23/24 evidence. No runtime tests, migrations or deployment were rerun in the October 27 documentation expansion."
+}

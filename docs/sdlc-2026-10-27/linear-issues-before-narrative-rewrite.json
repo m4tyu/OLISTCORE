@@ -1,0 +1,799 @@
+{
+  "reviewed": "2026-10-27",
+  "note": "Original issue content before the requested narrative rewrite.",
+  "issues": [
+    {
+      "id": "MAT-92",
+      "uuid": "a1114efb-4a7a-4df0-b459-ee5227e651d0",
+      "title": "Verify contribution disclosure and employer walkthrough",
+      "description": "## Purpose\n\nDocumentation is OpenAI-assisted; exact personal/AI contribution ownership is \\[TODO: verify\\].\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\nGit history; OpenAI-assisted project documentation; 07 guide\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Documentation, Visuals and Portfolio Handoff](<https://linear.app/matthewspace/issue/MAT-43/documentation-visuals-and-portfolio-handoff>). Reference: [07 — Final Guide: Portfolio, dbdiagram, Miro, and Documentation Upkeep](<https://linear.app/matthewspace/document/07-final-guide-portfolio-dbdiagram-miro-and-documentation-upkeep-dabb5195eda3>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Confirm contribution statement.\n- [ ] Rehearse two-minute problem/design/evidence/tradeoff story.\n- [ ] Link actual code/evidence without claiming production users or superiority.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-43",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "acb990bf-f7b4-48be-b747-fb8396107642",
+        "name": "06 — Portfolio and Handoff"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-92/verify-contribution-disclosure-and-employer-walkthrough"
+    },
+    {
+      "id": "MAT-91",
+      "uuid": "99c50a7c-7a77-441b-8d6c-85a2d6afa508",
+      "title": "Create evidence charts and explain the SDLC pipelines",
+      "description": "## Purpose\n\nTurn dated measurements and phase flows into readable visuals without changing their claims.\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\n07 guide chart tables; analytics_comparison.json; full_ingestion.json; new process-flow document\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Documentation, Visuals and Portfolio Handoff](<https://linear.app/matthewspace/issue/MAT-43/documentation-visuals-and-portfolio-handoff>). Reference: [07 — Final Guide: Portfolio, dbdiagram, Miro, and Documentation Upkeep](<https://linear.app/matthewspace/document/07-final-guide-portfolio-dbdiagram-miro-and-documentation-upkeep-dabb5195eda3>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Label units/date/workload boundaries.\n- [ ] Separate targets from achieved values.\n- [ ] Distinguish proposed SDLC gates from historic implementation.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-43",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "acb990bf-f7b4-48be-b747-fb8396107642",
+        "name": "06 — Portfolio and Handoff"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-91/create-evidence-charts-and-explain-the-sdlc-pipelines"
+    },
+    {
+      "id": "MAT-90",
+      "uuid": "38934e41-4048-4c43-b188-97686e9f6ca9",
+      "title": "Create and review conceptual/logical/physical visual assets",
+      "description": "## Purpose\n\nText/DBML diagrams and handoff recipes exist; native dbdiagram/Miro assets are not recorded.\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\n03A models; docs/schema.dbml; scripts/export_dbml.py; 07 guide\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Documentation, Visuals and Portfolio Handoff](<https://linear.app/matthewspace/issue/MAT-43/documentation-visuals-and-portfolio-handoff>). Reference: [07 — Final Guide: Portfolio, dbdiagram, Miro, and Documentation Upkeep](<https://linear.app/matthewspace/document/07-final-guide-portfolio-dbdiagram-miro-and-documentation-upkeep-dabb5195eda3>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Create distinct model-level frames.\n- [ ] Validate nine physical tables/eight references and labels.\n- [ ] Link readable exports/boards after checking account access.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-43",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "acb990bf-f7b4-48be-b747-fb8396107642",
+        "name": "06 — Portfolio and Handoff"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-90/create-and-review-conceptuallogicalphysical-visual-assets"
+    },
+    {
+      "id": "MAT-89",
+      "uuid": "669f723f-cc4c-4c20-8659-287e69b5c598",
+      "title": "Review documentation coverage and source provenance",
+      "description": "## Purpose\n\nExplain the ten existing reference pages, evidence files and PDF builder.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\ndocs/sdlc-2026-10-24/; docs/verification/2026-10-23/; scripts/build_change_pdf.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Documentation, Visuals and Portfolio Handoff](<https://linear.app/matthewspace/issue/MAT-43/documentation-visuals-and-portfolio-handoff>). Reference: [07 — Final Guide: Portfolio, dbdiagram, Miro, and Documentation Upkeep](<https://linear.app/matthewspace/document/07-final-guide-portfolio-dbdiagram-miro-and-documentation-upkeep-dabb5195eda3>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Keep code/evidence/intent hierarchy clear.\n- [ ] Verify setup outputs rather than claiming execution.\n- [ ] Preserve \\[TODO: verify\\] markers and exact baseline.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-43",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "acb990bf-f7b4-48be-b747-fb8396107642",
+        "name": "06 — Portfolio and Handoff"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-89/review-documentation-coverage-and-source-provenance"
+    },
+    {
+      "id": "MAT-43",
+      "uuid": "393db8b0-5752-4eff-abd5-d036f15fdb8a",
+      "title": "Documentation, Visuals and Portfolio Handoff",
+      "description": "## Outcome\n\nMake the implemented work understandable and defensible for employers and the project owner.\n\n## Evidence baseline\n\nCommit b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026. Code presence and historical measurements do not establish current operational acceptance.\n\n## Child breakdown\n\n1. Review documentation coverage and source provenance — existing-artifact walkthrough.\n2. Create and review conceptual/logical/physical visual assets — outstanding verification/improvement.\n3. Create evidence charts and explain the SDLC pipelines — outstanding verification/improvement.\n4. Verify contribution disclosure and employer walkthrough — outstanding verification/improvement.\n\n## Process\n\nRead existing artifacts → understand each child → perform outstanding verification → record dated evidence → accept the parent.\n\n## Acceptance\n\n- [ ] Every child has a documented result and source.\n- [ ] Current results are distinct from historical evidence.\n- [ ] Unmet targets and deployment limitations remain visible.\n- [ ] Each child is accepted before parent completion.\n\n## Reference\n\n[07 — Final Guide: Portfolio, dbdiagram, Miro, and Documentation Upkeep](<https://linear.app/matthewspace/document/07-final-guide-portfolio-dbdiagram-miro-and-documentation-upkeep-dabb5195eda3>)\n\n## Review status\n\nTodo parent; In Review for existing walkthroughs; Todo for gaps. No fabricated historical completion dates, ownership or release promises.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "acb990bf-f7b4-48be-b747-fb8396107642",
+        "name": "06 — Portfolio and Handoff"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-43/documentation-visuals-and-portfolio-handoff"
+    },
+    {
+      "id": "MAT-88",
+      "uuid": "8bdc0ede-5f87-4f21-872f-ae502b4cd199",
+      "title": "Define operational monitoring, retention and off-machine protection",
+      "description": "## Purpose\n\nExisting signals are available; no alerting service, offsite-copy workflow or WAL/PITR implementation is present.\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\n/health; /ready; ingestion summaries; local backup scripts\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Backup, Recovery and Maintenance](<https://linear.app/matthewspace/issue/MAT-42/backup-recovery-and-maintenance>). Reference: [06 — Maintenance: Operations, Recovery, and Change Control](<https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Define signal owner/frequency and failure response.\n- [ ] Review source/quarantine/archive retention and access.\n- [ ] Select and verify off-machine protection before claiming it.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-42",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "361f8c48-9482-4d1a-86b5-f04ad1a5e04d",
+        "name": "05 — Operations and Maintenance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-88/define-operational-monitoring-retention-and-off-machine-protection"
+    },
+    {
+      "id": "MAT-87",
+      "uuid": "fc34bf7f-9cd0-4613-97ae-526fd8c2de4e",
+      "title": "Verify scheduled backups and recovery objectives",
+      "description": "## Purpose\n\nA 30-minute task registration script exists; actual scheduler operation is \\[TODO: verify\\].\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\nscripts/register_backup_task.ps1; scripts/backup.ps1; NFR-06\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Backup, Recovery and Maintenance](<https://linear.app/matthewspace/issue/MAT-42/backup-recovery-and-maintenance>). Reference: [06 — Maintenance: Operations, Recovery, and Change Control](<https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Validate intended account/tool/service access.\n- [ ] Monitor actual task success and archive freshness.\n- [ ] Measure full recovery including provisioning/readiness/cutover against RPO ≤1h and RTO ≤10m.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-42",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "361f8c48-9482-4d1a-86b5-f04ad1a5e04d",
+        "name": "05 — Operations and Maintenance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-87/verify-scheduled-backups-and-recovery-objectives"
+    },
+    {
+      "id": "MAT-86",
+      "uuid": "894d4aa8-aae2-4d16-bc68-b5066d8b89e2",
+      "title": "Explain empty-target restore and grant reapplication",
+      "description": "## Purpose\n\nTrace public-table emptiness check, optional checksum, transactional restore and grants.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nscripts/restore.ps1; scripts/grants.sql; recovery.json\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Backup, Recovery and Maintenance](<https://linear.app/matthewspace/issue/MAT-42/backup-recovery-and-maintenance>). Reference: [06 — Maintenance: Operations, Recovery, and Change Control](<https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Explain existing-cluster-role assumption.\n- [ ] Compare all nine counts and financial checks.\n- [ ] Preserve historical 12.534-second local drill boundary.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-42",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "361f8c48-9482-4d1a-86b5-f04ad1a5e04d",
+        "name": "05 — Operations and Maintenance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-86/explain-empty-target-restore-and-grant-reapplication"
+    },
+    {
+      "id": "MAT-85",
+      "uuid": "96d1a9a2-94ef-41ee-9600-7d781b54a044",
+      "title": "Explain logical backup and checksum/retention behavior",
+      "description": "## Purpose\n\nTrace partial archive, list validation, completed file, SHA-256 sidecar and seven-day retention.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nscripts/backup.ps1; recovery.json\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Backup, Recovery and Maintenance](<https://linear.app/matthewspace/issue/MAT-42/backup-recovery-and-maintenance>). Reference: [06 — Maintenance: Operations, Recovery, and Change Control](<https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Describe required client tools/service credentials.\n- [ ] Distinguish archive validation from successful recovery.\n- [ ] Keep secrets/archives private.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-42",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "361f8c48-9482-4d1a-86b5-f04ad1a5e04d",
+        "name": "05 — Operations and Maintenance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-85/explain-logical-backup-and-checksumretention-behavior"
+    },
+    {
+      "id": "MAT-42",
+      "uuid": "cf8e61ea-8d57-434e-be87-c8dc80254cd1",
+      "title": "Backup, Recovery and Maintenance",
+      "description": "## Outcome\n\nExplain existing recovery tools and verify the operational gaps before claiming durability targets.\n\n## Evidence baseline\n\nCommit b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026. Code presence and historical measurements do not establish current operational acceptance.\n\n## Child breakdown\n\n1. Explain logical backup and checksum/retention behavior — existing-artifact walkthrough.\n2. Explain empty-target restore and grant reapplication — existing-artifact walkthrough.\n3. Verify scheduled backups and recovery objectives — outstanding verification/improvement.\n4. Define operational monitoring, retention and off-machine protection — outstanding verification/improvement.\n\n## Process\n\nRead existing artifacts → understand each child → perform outstanding verification → record dated evidence → accept the parent.\n\n## Acceptance\n\n- [ ] Every child has a documented result and source.\n- [ ] Current results are distinct from historical evidence.\n- [ ] Unmet targets and deployment limitations remain visible.\n- [ ] Each child is accepted before parent completion.\n\n## Reference\n\n[06 — Maintenance: Operations, Recovery, and Change Control](<https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d>)\n\n## Review status\n\nTodo parent; In Review for existing walkthroughs; Todo for gaps. No fabricated historical completion dates, ownership or release promises.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "361f8c48-9482-4d1a-86b5-f04ad1a5e04d",
+        "name": "05 — Operations and Maintenance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-42/backup-recovery-and-maintenance"
+    },
+    {
+      "id": "MAT-84",
+      "uuid": "3bc9d261-8f01-48e6-aaea-aec879e2617e",
+      "title": "Reproduce clean setup and release compatibility checks",
+      "description": "## Purpose\n\nThe complete fresh setup and current full service flow were not rerun in the documentation review.\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\n05 implementation guide; app contracts; migration runner\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Local Environment and Implementation Handoff](<https://linear.app/matthewspace/issue/MAT-41/local-environment-and-implementation-handoff>). Reference: [05 — Implementation: Reproducible Local Setup and Demo](<https://linear.app/matthewspace/document/05-implementation-reproducible-local-setup-and-demo-4b1018dda5e8>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Reproduce on isolated clean environment.\n- [ ] Verify readiness/checkout/profile/cancel with limited credentials.\n- [ ] Capture rollback compatibility and exact environment.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-41",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-84/reproduce-clean-setup-and-release-compatibility-checks"
+    },
+    {
+      "id": "MAT-83",
+      "uuid": "d58ba633-bbf1-4b50-bed7-0dc09ec9865e",
+      "title": "Explain migration-to-load-to-API implementation flow",
+      "description": "## Purpose\n\nTrace schema deployment, role provisioning, dry-run review, import, API startup and local token demo.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nscripts/migrate.py; olist_cleaner.py; scripts/serve.py; scripts/dev_token.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Local Environment and Implementation Handoff](<https://linear.app/matthewspace/issue/MAT-41/local-environment-and-implementation-handoff>). Reference: [05 — Implementation: Reproducible Local Setup and Demo](<https://linear.app/matthewspace/document/05-implementation-reproducible-local-setup-and-demo-4b1018dda5e8>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Use copy-paste setup/expected outputs.\n- [ ] Explain Windows selector loop.\n- [ ] Identify where verification must stop deployment on failure.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-41",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-83/explain-migration-to-load-to-api-implementation-flow"
+    },
+    {
+      "id": "MAT-82",
+      "uuid": "bcfe2f2c-0d63-4b8e-b7d4-b76ab4533d80",
+      "title": "Explain Compose, environment configuration and dependency setup",
+      "description": "## Purpose\n\nDescribe loopback-only PostgreSQL, persisted volume, separate credentials and locked installation.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\ndocker-compose.yml; .env.example; requirements\\*.txt; setup page\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Local Environment and Implementation Handoff](<https://linear.app/matthewspace/issue/MAT-41/local-environment-and-implementation-handoff>). Reference: [05 — Implementation: Reproducible Local Setup and Demo](<https://linear.app/matthewspace/document/05-implementation-reproducible-local-setup-and-demo-4b1018dda5e8>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Show prerequisite/expected-result checks.\n- [ ] Distinguish fresh setup from existing volume.\n- [ ] Never claim changing Compose rotates an existing password.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-41",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-82/explain-compose-environment-configuration-and-dependency-setup"
+    },
+    {
+      "id": "MAT-41",
+      "uuid": "2bbbe8bf-454c-4966-9270-49bae3c27b27",
+      "title": "Local Environment and Implementation Handoff",
+      "description": "## Outcome\n\nExplain how source becomes a working local service without inventing production deployment.\n\n## Evidence baseline\n\nCommit b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026. Code presence and historical measurements do not establish current operational acceptance.\n\n## Child breakdown\n\n1. Explain Compose, environment configuration and dependency setup — existing-artifact walkthrough.\n2. Explain migration-to-load-to-API implementation flow — existing-artifact walkthrough.\n3. Reproduce clean setup and release compatibility checks — outstanding verification/improvement.\n\n## Process\n\nRead existing artifacts → understand each child → perform outstanding verification → record dated evidence → accept the parent.\n\n## Acceptance\n\n- [ ] Every child has a documented result and source.\n- [ ] Current results are distinct from historical evidence.\n- [ ] Unmet targets and deployment limitations remain visible.\n- [ ] Each child is accepted before parent completion.\n\n## Reference\n\n[05 — Implementation: Reproducible Local Setup and Demo](<https://linear.app/matthewspace/document/05-implementation-reproducible-local-setup-and-demo-4b1018dda5e8>)\n\n## Review status\n\nTodo parent; In Review for existing walkthroughs; Todo for gaps. No fabricated historical completion dates, ownership or release promises.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-41/local-environment-and-implementation-handoff"
+    },
+    {
+      "id": "MAT-81",
+      "uuid": "55dd3e0b-14a7-4419-b0ec-74384bcccc5c",
+      "title": "Review dependency warning and environment reproducibility",
+      "description": "## Purpose\n\nThe prior run reported an upstream test-client deprecation warning.\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\nrequirements\\*.txt; .github/workflows/tests.yml; prior Starlette/httpx warning\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Testing and Verification Evidence](<https://linear.app/matthewspace/issue/MAT-40/testing-and-verification-evidence>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Confirm supported compatibility from primary documentation before changing versions.\n- [ ] Retain install/pip-check evidence.\n- [ ] Rerun affected HTTP/database flows after any update.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-40",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "6e349e8a-e695-42c7-aabd-b9114598ca90",
+        "name": "04 — Verification and Performance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-81/review-dependency-warning-and-environment-reproducibility"
+    },
+    {
+      "id": "MAT-80",
+      "uuid": "f6235611-61b2-48b8-98b2-40b061db0c12",
+      "title": "Repeat the full suite and verify remote continuous integration",
+      "description": "## Purpose\n\nHistorical evidence reports 54 passes; October 24 targeted evidence reports 24 passes. Full current HTTP suite stalled in sandbox socket setup.\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\n.github/workflows/tests.yml; tests.xml; prior sandbox test notes\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Testing and Verification Evidence](<https://linear.app/matthewspace/issue/MAT-40/testing-and-verification-evidence>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Run complete suite outside that limitation with disposable PostgreSQL.\n- [ ] Retain exact commit/JUnit results and warnings.\n- [ ] Verify an actual remote CI run \\[TODO: verify\\].\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-40",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "6e349e8a-e695-42c7-aabd-b9114598ca90",
+        "name": "04 — Verification and Performance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-80/repeat-the-full-suite-and-verify-remote-continuous-integration"
+    },
+    {
+      "id": "MAT-79",
+      "uuid": "a34f2e79-d1e5-4e54-bab3-e2887992e4b1",
+      "title": "Explain real PostgreSQL atomicity, permissions and concurrency tests",
+      "description": "## Purpose\n\nTrace real migrations, transactions, runtime roles, API/database flow and two-session locking tests.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\ntests/test_postgres.py; tests/verify_transactions.sql\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Testing and Verification Evidence](<https://linear.app/matthewspace/issue/MAT-40/testing-and-verification-evidence>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Use a disposable database.\n- [ ] Identify persistent fixture/setup effects.\n- [ ] Avoid calling legacy SQL alone concurrency proof.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-40",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "6e349e8a-e695-42c7-aabd-b9114598ca90",
+        "name": "04 — Verification and Performance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-79/explain-real-postgresql-atomicity-permissions-and-concurrency-tests"
+    },
+    {
+      "id": "MAT-78",
+      "uuid": "7f77fd7a-6544-4599-9376-c259677a5945",
+      "title": "Explain transformation and HTTP contract test coverage",
+      "description": "## Purpose\n\nWalk through isolated fixtures, dirty-input tests, JWT/ownership mocks and HTTP contract checks.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\ntests/conftest.py; tests/test_cleaner.py; tests/test_api.py; test_cleaner.py; pytest.ini\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Testing and Verification Evidence](<https://linear.app/matthewspace/issue/MAT-40/testing-and-verification-evidence>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Explain what mocks cannot prove.\n- [ ] Link failures to contracts.\n- [ ] Distinguish current source presence from dated execution results.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-40",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "6e349e8a-e695-42c7-aabd-b9114598ca90",
+        "name": "04 — Verification and Performance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-78/explain-transformation-and-http-contract-test-coverage"
+    },
+    {
+      "id": "MAT-40",
+      "uuid": "b1ef762f-9ef7-47c7-bb0e-8ab8fb267a2b",
+      "title": "Testing and Verification Evidence",
+      "description": "## Outcome\n\nBreak down the test layers, historical results and missing current acceptance evidence.\n\n## Evidence baseline\n\nCommit b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026. Code presence and historical measurements do not establish current operational acceptance.\n\n## Child breakdown\n\n1. Explain transformation and HTTP contract test coverage — existing-artifact walkthrough.\n2. Explain real PostgreSQL atomicity, permissions and concurrency tests — existing-artifact walkthrough.\n3. Repeat the full suite and verify remote continuous integration — outstanding verification/improvement.\n4. Review dependency warning and environment reproducibility — outstanding verification/improvement.\n\n## Process\n\nRead existing artifacts → understand each child → perform outstanding verification → record dated evidence → accept the parent.\n\n## Acceptance\n\n- [ ] Every child has a documented result and source.\n- [ ] Current results are distinct from historical evidence.\n- [ ] Unmet targets and deployment limitations remain visible.\n- [ ] Each child is accepted before parent completion.\n\n## Reference\n\n[04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>)\n\n## Review status\n\nTodo parent; In Review for existing walkthroughs; Todo for gaps. No fabricated historical completion dates, ownership or release promises.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "6e349e8a-e695-42c7-aabd-b9114598ca90",
+        "name": "04 — Verification and Performance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-40/testing-and-verification-evidence"
+    },
+    {
+      "id": "MAT-77",
+      "uuid": "f17703aa-c6c3-4729-9a99-12bcbc9bc8de",
+      "title": "Clarify missing reporting metrics and currency semantics",
+      "description": "## Purpose\n\nNet freight margin/transit aggregation are absent; no currency column/validation exists.\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\nFR-03; seller_analytics.sql; data dictionary\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Analytics and Performance](<https://linear.app/matthewspace/issue/MAT-39/analytics-and-performance>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Link scope decision to Planning acceptance issue.\n- [ ] Define cost/time/currency semantics before implementation.\n- [ ] Keep allocated freight distinct from margin.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-39",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "6e349e8a-e695-42c7-aabd-b9114598ca90",
+        "name": "04 — Verification and Performance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-77/clarify-missing-reporting-metrics-and-currency-semantics"
+    },
+    {
+      "id": "MAT-76",
+      "uuid": "3a1c8649-368f-4146-98f4-5d9e812f8dcf",
+      "title": "Investigate and reduce analytics latency against the agreed target",
+      "description": "## Purpose\n\nHistorical rewritten-query P95 is 367.715 ms versus the 200 ms target.\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\nqueries/seller_analytics.sql; scripts/benchmark.py; NFR-02\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Analytics and Performance](<https://linear.app/matthewspace/issue/MAT-39/analytics-and-performance>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Capture representative plans/workload and environment.\n- [ ] Preserve result equality while evaluating changes.\n- [ ] Report achieved/unmet P95 without inventing an unindexed baseline.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-39",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "6e349e8a-e695-42c7-aabd-b9114598ca90",
+        "name": "04 — Verification and Performance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-76/investigate-and-reduce-analytics-latency-against-the-agreed-target"
+    },
+    {
+      "id": "MAT-75",
+      "uuid": "6dd53864-90af-4333-ae9a-fa81e0658383",
+      "title": "Explain seller analytics and historical measurements",
+      "description": "## Purpose\n\nExplain UTC monthly GMV/order count/allocated freight and deduplicated payment keys.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nqueries/seller_analytics.sql; scripts/benchmark.py; analytics_comparison.json; benchmarks.json\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Analytics and Performance](<https://linear.app/matthewspace/issue/MAT-39/analytics-and-performance>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Exclude canceled/unavailable orders.\n- [ ] Distinguish separate benchmark series.\n- [ ] Cite 545.986→367.715 ms paired comparison and 0.632 ms profile P95 as dated database timings.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-39",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "6e349e8a-e695-42c7-aabd-b9114598ca90",
+        "name": "04 — Verification and Performance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-75/explain-seller-analytics-and-historical-measurements"
+    },
+    {
+      "id": "MAT-39",
+      "uuid": "ad9192a7-1487-4f33-949b-a72a40805e56",
+      "title": "Analytics and Performance",
+      "description": "## Outcome\n\nExplain analytical semantics and turn the unmet target into measurable follow-up work.\n\n## Current context\n\nReviewed October 27, 2026 against commit b9ebe6284264beadb1ee4599cc7d567466efc4eb. This parent groups explanation, review and follow-up work; code already present is not new work delivered today.\n\n## Breakdown\n\n1. Explain seller analytics and historical measurements — existing-code review.\n2. Investigate and reduce analytics latency against the agreed target — remaining work.\n3. Clarify missing reporting metrics and currency semantics — remaining work.\n\n## Process\n\nRead the reference → follow child walkthroughs → collect evidence → resolve remaining work → accept the milestone outcome.\n\n## Acceptance\n\n- [ ] Child outcomes and sources are clear.\n- [ ] Accepted claims have dated evidence.\n- [ ] Risks and unmet targets remain explicit.\n- [ ] All children satisfy their acceptance criteria before parent completion.\n\n## Reference\n\n[04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>)\n\n## Status meaning\n\nTodo means this review package is not accepted. Existing walkthrough children use In Review. Gap children use Todo. No original completion dates or delivery claims are inferred.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "6e349e8a-e695-42c7-aabd-b9114598ca90",
+        "name": "04 — Verification and Performance"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-39/analytics-and-performance"
+    },
+    {
+      "id": "MAT-74",
+      "uuid": "826595b6-33d3-47ae-bd35-cb65bb5c5bf6",
+      "title": "Explain buyer profile query and safe error responses",
+      "description": "## Purpose\n\nExplain one authorized query and payment preaggregation to avoid multiplied spend.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\napp/routers/profiles.py; queries/customer_profile.sql; app/main.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [API and Transaction Implementation](<https://linear.app/matthewspace/issue/MAT-38/api-and-transaction-implementation>). Reference: [02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Constrain source ID and buyer UUID.\n- [ ] Define lifetime spend exclusions.\n- [ ] Map SQLSTATE to HTTP without leaking raw database messages.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-38",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-74/explain-buyer-profile-query-and-safe-error-responses"
+    },
+    {
+      "id": "MAT-73",
+      "uuid": "9adcdb2e-374e-4f54-9106-6ae20bd6bde4",
+      "title": "Explain owner-authorized cancellation and retained history",
+      "description": "## Purpose\n\nTrace reason validation, ownership, row locking, allowed states and voiding pending liabilities.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\napp/routers/orders.py cancel; sp_cancel_order; audit triggers\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [API and Transaction Implementation](<https://linear.app/matthewspace/issue/MAT-38/api-and-transaction-implementation>). Reference: [02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Preserve payment allocations.\n- [ ] Reject repeated/forbidden cancellation.\n- [ ] State that settled liabilities are not refunded.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-38",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-73/explain-owner-authorized-cancellation-and-retained-history"
+    },
+    {
+      "id": "MAT-72",
+      "uuid": "7984e83b-653f-442d-b9c6-aa9261c4844b",
+      "title": "Explain atomic checkout with split allocations",
+      "description": "## Purpose\n\nTrace required customer_token, authenticated user matching and atomic header/child/liability writes.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\napp/routers/orders.py checkout; sp_place_order; tests/test_postgres.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [API and Transaction Implementation](<https://linear.app/matthewspace/issue/MAT-38/api-and-transaction-implementation>). Reference: [02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Explain exact allocation sum.\n- [ ] Show failed-second-item atomicity.\n- [ ] Distinguish COMMITTED response text from outer commit.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-38",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-72/explain-atomic-checkout-with-split-allocations"
+    },
+    {
+      "id": "MAT-71",
+      "uuid": "d26ffa44-7341-47c1-bc09-b7fe80072288",
+      "title": "Explain buyer authentication and request validation",
+      "description": "## Purpose\n\nExplain JWT claims, fixed algorithm, Decimal/sequence limits, duplicate detection and 1 MiB body limit.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\napp/auth.py; app/schemas/order.py; app/middleware.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [API and Transaction Implementation](<https://linear.app/matthewspace/issue/MAT-38/api-and-transaction-implementation>). Reference: [02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Show rejected expired/missing credentials.\n- [ ] Identify timezone-aware dates and forbidden extra fields.\n- [ ] Document safe limits.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-38",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-71/explain-buyer-authentication-and-request-validation"
+    },
+    {
+      "id": "MAT-70",
+      "uuid": "764fabd4-3c53-4a94-8728-eee03ed79ed3",
+      "title": "Explain configuration, connection pool and application lifecycle",
+      "description": "## Purpose\n\nTrace environment validation, pool bounds, startup cleanup, liveness and readiness.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\napp/config.py; app/db.py; app/main.py; docker-compose.yml\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [API and Transaction Implementation](<https://linear.app/matthewspace/issue/MAT-38/api-and-transaction-implementation>). Reference: [02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Explain required secrets and pool bounds.\n- [ ] Distinguish /health from /ready.\n- [ ] Show transaction context commit/rollback.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-38",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-70/explain-configuration-connection-pool-and-application-lifecycle"
+    },
+    {
+      "id": "MAT-38",
+      "uuid": "0ec368b0-b855-4054-8cb5-82648e28b422",
+      "title": "API and Transaction Implementation",
+      "description": "## Outcome\n\nExplain the major API files and their transaction responsibilities.\n\n## Current context\n\nReviewed October 27, 2026 against commit b9ebe6284264beadb1ee4599cc7d567466efc4eb. This parent groups explanation, review and follow-up work; code already present is not new work delivered today.\n\n## Breakdown\n\n1. Explain configuration, connection pool and application lifecycle — existing-code review.\n2. Explain buyer authentication and request validation — existing-code review.\n3. Explain atomic checkout with split allocations — existing-code review.\n4. Explain owner-authorized cancellation and retained history — existing-code review.\n5. Explain buyer profile query and safe error responses — existing-code review.\n\n## Process\n\nRead the reference → follow child walkthroughs → collect evidence → resolve remaining work → accept the milestone outcome.\n\n## Acceptance\n\n- [ ] Child outcomes and sources are clear.\n- [ ] Accepted claims have dated evidence.\n- [ ] Risks and unmet targets remain explicit.\n- [ ] All children satisfy their acceptance criteria before parent completion.\n\n## Reference\n\n[02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>)\n\n## Status meaning\n\nTodo means this review package is not accepted. Existing walkthrough children use In Review. Gap children use Todo. No original completion dates or delivery claims are inferred.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-38/api-and-transaction-implementation"
+    },
+    {
+      "id": "MAT-69",
+      "uuid": "3032e4f8-a981-4e60-818d-b631b7beeb04",
+      "title": "Define correction handling and scalable ingestion acceptance",
+      "description": "## Purpose\n\nThe current pipeline prepares full files in memory and does not update existing snapshots.\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\nolist_cleaner.py in-memory prepare_data and insert-only conflict policy\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Python Ingestion and Data Quality](<https://linear.app/matthewspace/issue/MAT-37/python-ingestion-and-data-quality>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Agree representative volume/memory measurements.\n- [ ] Define reviewed source-correction handling.\n- [ ] Evaluate chunking only if measured constraints justify it.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-37",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-69/define-correction-handling-and-scalable-ingestion-acceptance"
+    },
+    {
+      "id": "MAT-68",
+      "uuid": "59f84830-ac26-4751-b47a-87bddb387b67",
+      "title": "Explain durable run audit and insert-only loading",
+      "description": "## Purpose\n\nPersist run audit before loading; import in one transaction; ignore existing snapshots.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nolist_cleaner.py write_audit/load_data; full_ingestion.json; full_rerun.json\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Python Ingestion and Data Quality](<https://linear.app/matthewspace/issue/MAT-37/python-ingestion-and-data-quality>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Trace validated/prepared/loaded/database_failed.\n- [ ] Explain advisory import lock and reused IDs.\n- [ ] Cite dated zero-insert rerun evidence.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-37",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-68/explain-durable-run-audit-and-insert-only-loading"
+    },
+    {
+      "id": "MAT-67",
+      "uuid": "05644816-3ac1-4c5c-b286-fc50bb879fb4",
+      "title": "Explain exact-money reconciliation and whole-order quarantine",
+      "description": "## Purpose\n\nRequire finite Decimal values and matching item-plus-freight/payment totals.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nolist_cleaner.py money/prepare_data; tests/test_cleaner.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Python Ingestion and Data Quality](<https://linear.app/matthewspace/issue/MAT-37/python-ingestion-and-data-quality>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Explain missing-financial-side rejection.\n- [ ] Propagate invalid children to parent/siblings.\n- [ ] Keep event counts distinct from rejected-order counts.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-37",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-67/explain-exact-money-reconciliation-and-whole-order-quarantine"
+    },
+    {
+      "id": "MAT-66",
+      "uuid": "9469a58f-d453-4f1f-a23f-d7d6a7c9849b",
+      "title": "Explain canonical buyer identity and address selection",
+      "description": "## Purpose\n\nMap customer tokens to source buyer IDs and persisted internal UUIDs.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nolist_cleaner.py prepare_data/load_data; tests/test_cleaner.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Python Ingestion and Data Quality](<https://linear.app/matthewspace/issue/MAT-37/python-ingestion-and-data-quality>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Show deterministic coherent address tuple.\n- [ ] Reject ambiguous tokens.\n- [ ] Distinguish stable persisted identity from randomly generated preparation UUID.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-37",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-66/explain-canonical-buyer-identity-and-address-selection"
+    },
+    {
+      "id": "MAT-65",
+      "uuid": "84aeef55-024b-45b6-afeb-610f0d4e327b",
+      "title": "Explain six-file input contracts and parsing",
+      "description": "## Purpose\n\nRead required CSV columns as strings and validate UUIDs, geography, timestamps and optional metadata.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nolist_cleaner.py FILES/REQUIRED/prepare_data; tests/conftest.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Python Ingestion and Data Quality](<https://linear.app/matthewspace/issue/MAT-37/python-ingestion-and-data-quality>). Reference: [04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] List six required files.\n- [ ] Explain missing-column abort.\n- [ ] Preserve postal zeros and source spelling mappings.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-37",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-65/explain-six-file-input-contracts-and-parsing"
+    },
+    {
+      "id": "MAT-37",
+      "uuid": "7ad5b19a-5f1c-4618-ba04-083f5750b9cc",
+      "title": "Python Ingestion and Data Quality",
+      "description": "## Outcome\n\nExplain preparation, canonical identity, rejection policy, durable audit and repeatable loading.\n\n## Current context\n\nReviewed October 27, 2026 against commit b9ebe6284264beadb1ee4599cc7d567466efc4eb. This parent groups explanation, review and follow-up work; code already present is not new work delivered today.\n\n## Breakdown\n\n1. Explain six-file input contracts and parsing — existing-code review.\n2. Explain canonical buyer identity and address selection — existing-code review.\n3. Explain exact-money reconciliation and whole-order quarantine — existing-code review.\n4. Explain durable run audit and insert-only loading — existing-code review.\n5. Define correction handling and scalable ingestion acceptance — remaining work.\n\n## Process\n\nRead the reference → follow child walkthroughs → collect evidence → resolve remaining work → accept the milestone outcome.\n\n## Acceptance\n\n- [ ] Child outcomes and sources are clear.\n- [ ] Accepted claims have dated evidence.\n- [ ] Risks and unmet targets remain explicit.\n- [ ] All children satisfy their acceptance criteria before parent completion.\n\n## Reference\n\n[04 — Execution: Tests, Evidence, and Acceptance Results](<https://linear.app/matthewspace/document/04-execution-tests-evidence-and-acceptance-results-34d8698a7971>)\n\n## Status meaning\n\nTodo means this review package is not accepted. Existing walkthrough children use In Review. Gap children use Todo. No original completion dates or delivery claims are inferred.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-37/python-ingestion-and-data-quality"
+    },
+    {
+      "id": "MAT-64",
+      "uuid": "82cec54c-24a7-45b9-a6d7-3634e227f5a6",
+      "title": "Define trusted token issuance and signing-key operations",
+      "description": "## Purpose\n\nSigned buyer tokens exist, but the helper is local-only and no production issuer/rotation service exists.\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\napp/auth.py; scripts/dev_token.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Database Roles and Credential Boundaries](<https://linear.app/matthewspace/issue/MAT-36/database-roles-and-credential-boundaries>). Reference: [06 — Maintenance: Operations, Recovery, and Change Control](<https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Document intended trust model and ownership.\n- [ ] Define token issuance/rotation procedure.\n- [ ] Verify failure cases before claiming production readiness.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-36",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-64/define-trusted-token-issuance-and-signing-key-operations"
+    },
+    {
+      "id": "MAT-63",
+      "uuid": "4872374b-c06f-4a76-bbab-b89a6e7f6874",
+      "title": "Validate separate logins and remove exposed sample credentials",
+      "description": "## Purpose\n\nSeparate admin, ingestion, API and analyst credentials. A sample-looking credential block remains in README; whether active is \\[TODO: verify\\].\n\n## Current state\n\nOutstanding verification or improvement. Proposed outcome, not an existing feature. Environment-specific facts are \\[TODO: verify\\].\n\n## Sources\n\napp/config.py; .env.example; README.md; local setup guide\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Database Roles and Credential Boundaries](<https://linear.app/matthewspace/issue/MAT-36/database-roles-and-credential-boundaries>). Reference: [06 — Maintenance: Operations, Recovery, and Change Control](<https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Resolve policy/environment prerequisites before implementing or operating a change.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Remove exposed values from public material.\n- [ ] Rotate affected active credentials through a coordinated change if applicable.\n- [ ] Test role membership and denied operations without publishing secrets.\n\n## Evidence and completion\n\nAttach the decision/change reference and actual verification output. A plan, a supplied script or a historical result alone does not complete this task.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-36",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-63/validate-separate-logins-and-remove-exposed-sample-credentials"
+    },
+    {
+      "id": "MAT-62",
+      "uuid": "b1904818-24ce-4834-b8f7-e4cb8ab586dd",
+      "title": "Explain grants, procedure execution and audit protection",
+      "description": "## Purpose\n\nTrace SELECT/INSERT/EXECUTE grants and restricted SECURITY DEFINER procedures.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nscripts/grants.sql; migrations/003 and 005; tests/test_postgres.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Database Roles and Credential Boundaries](<https://linear.app/matthewspace/issue/MAT-36/database-roles-and-credential-boundaries>). Reference: [06 — Maintenance: Operations, Recovery, and Change Control](<https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Show fixed search_path.\n- [ ] Explain denied direct API writes/audit forgery.\n- [ ] Demonstrate why restore grants must be reapplied.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-36",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-62/explain-grants-procedure-execution-and-audit-protection"
+    },
+    {
+      "id": "MAT-61",
+      "uuid": "f4bd5bf3-1d4f-4965-b6ce-3a7051538cae",
+      "title": "Explain creation of the three NOLOGIN group roles",
+      "description": "## Purpose\n\nDescribe olist_app_role, olist_ingest_role and olist_analyst_role and their purpose.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nmigrations/003_audit_and_contracts.sql\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Database Roles and Credential Boundaries](<https://linear.app/matthewspace/issue/MAT-36/database-roles-and-credential-boundaries>). Reference: [06 — Maintenance: Operations, Recovery, and Change Control](<https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Show role creation checks.\n- [ ] Separate group role from LOGIN account.\n- [ ] Identify migration-owner privileges.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-36",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-61/explain-creation-of-the-three-nologin-group-roles"
+    },
+    {
+      "id": "MAT-36",
+      "uuid": "4894aeb5-9479-4aaf-8178-83f097e54dfd",
+      "title": "Database Roles and Credential Boundaries",
+      "description": "## Outcome\n\nExplain role creation, login provisioning and restricted runtime access.\n\n## Current context\n\nReviewed October 27, 2026 against commit b9ebe6284264beadb1ee4599cc7d567466efc4eb. This parent groups explanation, review and follow-up work; code already present is not new work delivered today.\n\n## Breakdown\n\n1. Explain creation of the three NOLOGIN group roles — existing-code review.\n2. Explain grants, procedure execution and audit protection — existing-code review.\n3. Validate separate logins and remove exposed sample credentials — remaining work.\n4. Define trusted token issuance and signing-key operations — remaining work.\n\n## Process\n\nRead the reference → follow child walkthroughs → collect evidence → resolve remaining work → accept the milestone outcome.\n\n## Acceptance\n\n- [ ] Child outcomes and sources are clear.\n- [ ] Accepted claims have dated evidence.\n- [ ] Risks and unmet targets remain explicit.\n- [ ] All children satisfy their acceptance criteria before parent completion.\n\n## Reference\n\n[06 — Maintenance: Operations, Recovery, and Change Control](<https://linear.app/matthewspace/document/06-maintenance-operations-recovery-and-change-control-3b9f9ac6658d>)\n\n## Status meaning\n\nTodo means this review package is not accepted. Existing walkthrough children use In Review. Gap children use Todo. No original completion dates or delivery claims are inferred.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-36/database-roles-and-credential-boundaries"
+    },
+    {
+      "id": "MAT-60",
+      "uuid": "283eef49-c1f4-4e38-bf2f-a45022b74fc1",
+      "title": "Review checksummed migration execution and legacy adoption",
+      "description": "## Purpose\n\nExplain ordered files, SHA-256 checksums, advisory lock and one migration transaction.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nscripts/migrate.py; schema_migrations\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Database Schema and Migrations](<https://linear.app/matthewspace/issue/MAT-35/database-schema-and-migrations>). Reference: [03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Explain idempotent rerun and checksum mismatch.\n- [ ] Label adopt-existing as operator assertion.\n- [ ] Require backup/schema verification for legacy deployment.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-35",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-60/review-checksummed-migration-execution-and-legacy-adoption"
+    },
+    {
+      "id": "MAT-59",
+      "uuid": "3983ecf7-7d06-471f-bfe6-598c8bbf7aad",
+      "title": "Explain profile index and finite-money/audit guards",
+      "description": "## Purpose\n\nExplain history indexing, honest baseline events, NaN rejection and audit permission hardening.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nmigrations/004_profile_index.sql; migrations/005_financial_and_audit_guards.sql\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Database Schema and Migrations](<https://linear.app/matthewspace/issue/MAT-35/database-schema-and-migrations>). Reference: [03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Do not reconstruct unknown transitions.\n- [ ] Identify descending index order.\n- [ ] Show final audit grants.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-35",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-59/explain-profile-index-and-finite-moneyaudit-guards"
+    },
+    {
+      "id": "MAT-58",
+      "uuid": "994f3a17-af08-426c-a100-9f52b9e6a43a",
+      "title": "Explain audit, liabilities and retention migration",
+      "description": "## Purpose\n\nTrace restricted child deletion, audit/retention triggers, current checkout/cancel procedures and group roles.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nmigrations/003_audit_and_contracts.sql\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Database Schema and Migrations](<https://linear.app/matthewspace/issue/MAT-35/database-schema-and-migrations>). Reference: [03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Explain event and liability creation.\n- [ ] Show preserved payment allocations.\n- [ ] Distinguish pending obligation from a settlement ledger.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-35",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-58/explain-audit-liabilities-and-retention-migration"
+    },
+    {
+      "id": "MAT-57",
+      "uuid": "3923b415-4032-4565-8d34-02d764caf528",
+      "title": "Explain core schema and original procedure baseline",
+      "description": "## Purpose\n\nDescribe the six core tables and the original transaction procedures before forward hardening.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nmigrations/001_init_schema.sql; migrations/002_stored_procedures.sql\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Database Schema and Migrations](<https://linear.app/matthewspace/issue/MAT-35/database-schema-and-migrations>). Reference: [03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] List PK/FK/CHECK responsibilities.\n- [ ] Explain why final contracts require later migrations.\n- [ ] Never run legacy procedure definitions after current migrations.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-35",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-57/explain-core-schema-and-original-procedure-baseline"
+    },
+    {
+      "id": "MAT-35",
+      "uuid": "ffc71b01-0ada-4177-80c6-429c0835dedc",
+      "title": "Database Schema and Migrations",
+      "description": "## Outcome\n\nBreak down every migration and the migration runner into understandable responsibilities.\n\n## Current context\n\nReviewed October 27, 2026 against commit b9ebe6284264beadb1ee4599cc7d567466efc4eb. This parent groups explanation, review and follow-up work. Existing code is not being represented as newly implemented today.\n\n## Breakdown\n\n1. Explain core schema and original procedure baseline — existing implementation walkthrough; acceptance review pending.\n2. Explain audit, liabilities and retention migration — existing implementation walkthrough; acceptance review pending.\n3. Explain profile index and finite-money/audit guards — existing implementation walkthrough; acceptance review pending.\n4. Review checksummed migration execution and legacy adoption — existing implementation walkthrough; acceptance review pending.\n\n## Review sequence\n\nRead the reference → follow each child in order → attach relevant evidence → resolve remaining decisions → accept this parent.\n\n## Parent acceptance\n\n- [ ] Every child has a clear result and source reference.\n- [ ] Existing implementation and proposed work remain distinct.\n- [ ] Verification evidence supports each accepted claim.\n- [ ] Open risks and unmet targets remain visible.\n\n## Reference\n\n[03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>)\n\n## Status policy\n\nParent starts Todo. Existing-code walkthrough children start In Review; gap children start Todo. These are current review states, not historical implementation dates. Do not mark this parent Done until child acceptance is complete.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "436b26b0-92cb-4d69-bfd7-647bca804f8b",
+        "name": "03 — Implementation"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-35/database-schema-and-migrations"
+    },
+    {
+      "id": "MAT-56",
+      "uuid": "b4f9d707-d525-431f-a5ea-252bc1f07bc1",
+      "title": "Review the 55-column data dictionary and lineage",
+      "description": "## Purpose\n\nWalk through meaning, source, SQL type, nullability, defaults and validation.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\ndocs/sdlc-2026-10-24/03b-data-dictionary.md; migrations; olist_cleaner.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Data Modeling](<https://linear.app/matthewspace/issue/MAT-34/data-modeling>). Reference: [03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Cover all 55 columns/nine tables.\n- [ ] Distinguish SQL enforcement from loader/API policy.\n- [ ] Mark currency/source assumptions \\[TODO: verify\\].\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-34",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-56/review-the-55-column-data-dictionary-and-lineage"
+    },
+    {
+      "id": "MAT-55",
+      "uuid": "9c5d9545-dda5-4370-aaaf-0bc714618b88",
+      "title": "Explain normalization from 1NF to 3NF",
+      "description": "## Purpose\n\nExplain order-header partial dependencies and product/seller/buyer transitive dependencies.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\n03A normalization walkthrough; olist_cleaner.py identity mapping\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Data Modeling](<https://linear.app/matthewspace/issue/MAT-34/data-modeling>). Reference: [03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Label intermediate flat relations as explanations only.\n- [ ] Do not claim staged normalization migrations.\n- [ ] Keep line prices and freight on the item grain.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-34",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-55/explain-normalization-from-1nf-to-3nf"
+    },
+    {
+      "id": "MAT-54",
+      "uuid": "54ea3b4d-064c-4087-9aa8-0249210fc9f3",
+      "title": "Physical Model",
+      "description": "## Purpose\n\nMap the logical design to PostgreSQL types, constraints, indexes and triggers.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nmigrations/001–005; scripts/migrate.py; docs/schema.dbml; scripts/export_dbml.py\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Data Modeling](<https://linear.app/matthewspace/issue/MAT-34/data-modeling>). Reference: [03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Confirm nine tables/eight references.\n- [ ] Show DESC profile-index detail from SQL.\n- [ ] Identify DBML default/identity limitations.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-34",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-54/physical-model"
+    },
+    {
+      "id": "MAT-53",
+      "uuid": "3d96ea5f-5f51-4d1e-ae61-12e5297c06c2",
+      "title": "Logical Model",
+      "description": "## Purpose\n\nExplain row grain, primary/foreign keys and relationship cardinalities.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\nmigrations/001_init_schema.sql; migrations/003_audit_and_contracts.sql; 03A logical model\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Data Modeling](<https://linear.app/matthewspace/issue/MAT-34/data-modeling>). Reference: [03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Distinguish item and payment sequences.\n- [ ] Show optional liability and actor relationships.\n- [ ] Distinguish FK minimums from checkout minimums.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-34",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-53/logical-model"
+    },
+    {
+      "id": "MAT-52",
+      "uuid": "39aaaaf7-89c3-4812-be83-6fbac5b2047f",
+      "title": "Conceptual Model",
+      "description": "## Purpose\n\nDescribe buyers, orders, lines, products, sellers, allocations, events and demonstration liabilities.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\ndocs/sdlc-2026-10-24/03a-modeling-normalization.md section 2\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Data Modeling](<https://linear.app/matthewspace/issue/MAT-34/data-modeling>). Reference: [03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Use business names and labeled relationships.\n- [ ] Exclude invented services/entities.\n- [ ] Keep SQL types out of the conceptual frame.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-34",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-52/conceptual-model"
+    },
+    {
+      "id": "MAT-34",
+      "uuid": "5d2964fe-5976-4f31-b602-a35091f8b53b",
+      "title": "Data Modeling",
+      "description": "## Outcome\n\nSeparate conceptual, logical and physical models and explain field-level semantics.\n\n## Current context\n\nReviewed October 27, 2026 against commit b9ebe6284264beadb1ee4599cc7d567466efc4eb. This parent groups explanation, review and follow-up work. Existing code is not being represented as newly implemented today.\n\n## Breakdown\n\n1. Conceptual Model — existing implementation walkthrough; acceptance review pending.\n2. Logical Model — existing implementation walkthrough; acceptance review pending.\n3. Physical Model — existing implementation walkthrough; acceptance review pending.\n4. Explain normalization from 1NF to 3NF — existing implementation walkthrough; acceptance review pending.\n5. Review the 55-column data dictionary and lineage — existing implementation walkthrough; acceptance review pending.\n\n## Review sequence\n\nRead the reference → follow each child in order → attach relevant evidence → resolve remaining decisions → accept this parent.\n\n## Parent acceptance\n\n- [ ] Every child has a clear result and source reference.\n- [ ] Existing implementation and proposed work remain distinct.\n- [ ] Verification evidence supports each accepted claim.\n- [ ] Open risks and unmet targets remain visible.\n\n## Reference\n\n[03A — Conceptual, Logical, Physical Models and 1NF–3NF](<https://linear.app/matthewspace/document/03a-conceptual-logical-physical-models-and-1nf-3nf-50bae1e47f2d>)\n\n## Status policy\n\nParent starts Todo. Existing-code walkthrough children start In Review; gap children start Todo. These are current review states, not historical implementation dates. Do not mark this parent Done until child acceptance is complete.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-34/data-modeling"
+    },
+    {
+      "id": "MAT-51",
+      "uuid": "b5db406a-6f7e-45e3-969d-0b90c2a347b9",
+      "title": "Create the design decisions and change-impact review",
+      "description": "## Purpose\n\nExplain why exact money, retained orders and insert-only snapshots were chosen.\n\n## Current state\n\nExisting implementation/reference; walkthrough and acceptance review pending. This is not a request to rebuild working code.\n\n## Sources\n\ndocs/02_technical_specification.md; docs/sdlc-2026-10-24/02-design.md\n\nBaseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n\nParent: [Design and Architecture](<https://linear.app/matthewspace/issue/MAT-33/design-and-architecture>). Reference: [02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>).\n\n## Process\n\n1. Read the source; identify its input, rule and output.\n2. Trace the behavior, test and design tradeoff.\n3. Collect evidence for each acceptance item; retain date, environment and limitations.\n\n## Acceptance\n\n- [ ] Record benefit and tradeoff per decision.\n- [ ] Identify affected components for a change.\n- [ ] Link decisions to implementation rather than claiming original design chronology.\n\n## Evidence and completion\n\nAttach a concise walkthrough and code/test/diagram references. Historical test results keep their original date.\n\nUse the linked runbook and an isolated/disposable environment for future validation. No implementation or production operation is claimed by this issue.",
+      "parentId": "MAT-33",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-51/create-the-design-decisions-and-change-impact-review"
+    },
+    {
+      "id": "MAT-50",
+      "uuid": "d61805c4-0913-4b7d-bd4f-49d6b378b7fe",
+      "title": "Explain API contracts and trust boundaries",
+      "description": "## Purpose\n\nMap signed buyer identity, request validation, ownership and safe database errors.\n\n## Current state\n\nThe relevant code or reference exists. This issue is a walkthrough and acceptance review, not a request to rebuild it.\n\n## Source and context\n\n* Code/evidence: app/auth.py; app/schemas/order.py; app/routers/; app/main.py.\n* Baseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n* Parent: [Design and Architecture](<https://linear.app/matthewspace/issue/MAT-33/design-and-architecture>).\n* Reference: [02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>).\n\n## Process\n\n1. Read the source and identify the relevant input, rule and output.\n2. Trace the behavior and its tests; explain the design tradeoff.\n3. Collect the result needed by the acceptance checklist; preserve dates, environment and limitations.\n\n## Acceptance criteria\n\n- [ ] Define required token claims.\n- [ ] Distinguish HTTP ownership from database row-level security.\n- [ ] Map status/error contracts.\n\n## Evidence to attach\n\nAdd a concise walkthrough plus source/test/diagram references. Cite stored measurements with their original date; do not claim a new test run.\n\n## Scope boundary\n\nNo production action, secret disclosure or implementation is performed by creating this issue. Use the linked runbook's isolated/disposable environment for any future execution.",
+      "parentId": "MAT-33",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-50/explain-api-contracts-and-trust-boundaries"
+    },
+    {
+      "id": "MAT-49",
+      "uuid": "9be9a868-f47c-4a6b-99c9-748e01703e95",
+      "title": "Explain transaction boundaries and concurrency",
+      "description": "## Purpose\n\nExplain outer connection commit, rollback, import advisory locks and cancellation row locks.\n\n## Current state\n\nThe relevant code or reference exists. This issue is a walkthrough and acceptance review, not a request to rebuild it.\n\n## Source and context\n\n* Code/evidence: app/db.py; migrations/003_audit_and_contracts.sql; tests/test_postgres.py.\n* Baseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n* Parent: [Design and Architecture](<https://linear.app/matthewspace/issue/MAT-33/design-and-architecture>).\n* Reference: [02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>).\n\n## Process\n\n1. Read the source and identify the relevant input, rule and output.\n2. Trace the behavior and its tests; explain the design tradeoff.\n3. Collect the result needed by the acceptance checklist; preserve dates, environment and limitations.\n\n## Acceptance criteria\n\n- [ ] Trace failed-item rollback.\n- [ ] Explain READ COMMITTED and row locks.\n- [ ] Avoid zero-deadlock or no-contention claims.\n\n## Evidence to attach\n\nAdd a concise walkthrough plus source/test/diagram references. Cite stored measurements with their original date; do not claim a new test run.\n\n## Scope boundary\n\nNo production action, secret disclosure or implementation is performed by creating this issue. Use the linked runbook's isolated/disposable environment for any future execution.",
+      "parentId": "MAT-33",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-49/explain-transaction-boundaries-and-concurrency"
+    },
+    {
+      "id": "MAT-48",
+      "uuid": "4c4b8178-2911-4db7-9fa9-4aba1620eea1",
+      "title": "Map components and data movement",
+      "description": "## Purpose\n\nTrace CSV preparation, quarantine, transactional loading, API requests, SQL analytics and recovery.\n\n## Current state\n\nThe relevant code or reference exists. This issue is a walkthrough and acceptance review, not a request to rebuild it.\n\n## Source and context\n\n* Code/evidence: olist_cleaner.py; app/; queries/; scripts/; docker-compose.yml.\n* Baseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n* Parent: [Design and Architecture](<https://linear.app/matthewspace/issue/MAT-33/design-and-architecture>).\n* Reference: [02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>).\n\n## Process\n\n1. Read the source and identify the relevant input, rule and output.\n2. Trace the behavior and its tests; explain the design tradeoff.\n3. Collect the result needed by the acceptance checklist; preserve dates, environment and limitations.\n\n## Acceptance criteria\n\n- [ ] Draw labeled input/output arrows.\n- [ ] Distinguish batch ingestion from HTTP paths.\n- [ ] Show backup and restore as separate destinations.\n\n## Evidence to attach\n\nAdd a concise walkthrough plus source/test/diagram references. Cite stored measurements with their original date; do not claim a new test run.\n\n## Scope boundary\n\nNo production action, secret disclosure or implementation is performed by creating this issue. Use the linked runbook's isolated/disposable environment for any future execution.",
+      "parentId": "MAT-33",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-48/map-components-and-data-movement"
+    },
+    {
+      "id": "MAT-33",
+      "uuid": "6056bd9e-274f-49c7-94d3-d0473124667c",
+      "title": "Design and Architecture",
+      "description": "## Outcome\n\nExplain component responsibilities, trust boundaries and runtime flows.\n\n## Current context\n\nReviewed October 27, 2026 against commit b9ebe6284264beadb1ee4599cc7d567466efc4eb. This parent groups explanation, review and follow-up work. Existing code is not being represented as newly implemented today.\n\n## Breakdown\n\n1. Map components and data movement — existing implementation walkthrough; acceptance review pending.\n2. Explain transaction boundaries and concurrency — existing implementation walkthrough; acceptance review pending.\n3. Explain API contracts and trust boundaries — existing implementation walkthrough; acceptance review pending.\n4. Create the design decisions and change-impact review — existing implementation walkthrough; acceptance review pending.\n\n## Review sequence\n\nRead the reference → follow each child in order → attach relevant evidence → resolve remaining decisions → accept this parent.\n\n## Parent acceptance\n\n- [ ] Every child has a clear result and source reference.\n- [ ] Existing implementation and proposed work remain distinct.\n- [ ] Verification evidence supports each accepted claim.\n- [ ] Open risks and unmet targets remain visible.\n\n## Reference\n\n[02 — Design: Architecture, Contracts, and Security](<https://linear.app/matthewspace/document/02-design-architecture-contracts-and-security-788bcccda7d0>)\n\n## Status policy\n\nParent starts Todo. Existing-code walkthrough children start In Review; gap children start Todo. These are current review states, not historical implementation dates. Do not mark this parent Done until child acceptance is complete.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "d029403f-32af-4a5b-8d59-a5de5dfe91f3",
+        "name": "02 — Design and Architecture"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-33/design-and-architecture"
+    },
+    {
+      "id": "MAT-47",
+      "uuid": "240a2143-0968-4679-81f6-a4c054642473",
+      "title": "Build the change-planning and risk review workflow",
+      "description": "## Purpose\n\nUse a requirement → acceptance → risk → issue breakdown before future changes.\n\n## Current state\n\nThe relevant code or reference exists. This issue is a walkthrough and acceptance review, not a request to rebuild it.\n\n## Source and context\n\n* Code/evidence: docs/sdlc-2026-10-24/06-maintenance.md; requirements traceability.\n* Baseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n* Parent: [Planning and Requirements](<https://linear.app/matthewspace/issue/MAT-32/planning-and-requirements>).\n* Reference: [01 — Planning: Scope, Requirements, and Acceptance](<https://linear.app/matthewspace/document/01-planning-scope-requirements-and-acceptance-cc41d9da2691>).\n\n## Process\n\n1. Read the source and identify the relevant input, rule and output.\n2. Trace the behavior and its tests; explain the design tradeoff.\n3. Collect the result needed by the acceptance checklist; preserve dates, environment and limitations.\n\n## Acceptance criteria\n\n- [ ] Identify data/money/identity/permission impact.\n- [ ] Link review and validation evidence.\n- [ ] Record decisions without inventing historical approval dates.\n\n## Evidence to attach\n\nAdd a concise walkthrough plus source/test/diagram references. Cite stored measurements with their original date; do not claim a new test run.\n\n## Scope boundary\n\nNo production action, secret disclosure or implementation is performed by creating this issue. Use the linked runbook's isolated/disposable environment for any future execution.",
+      "parentId": "MAT-32",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "86dd9f68-af70-4d95-bf2a-8f599d0f4b4a",
+        "name": "01 — Planning and Scope"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-47/build-the-change-planning-and-risk-review-workflow"
+    },
+    {
+      "id": "MAT-46",
+      "uuid": "62834ccf-f38d-4103-86bb-c9aed190c11e",
+      "title": "Confirm source timezone, dataset provenance and correction policy",
+      "description": "## Purpose\n\nThe loader assumes America/Sao_Paulo for naive timestamps and preserves existing snapshots on reruns.\n\n## Current state\n\nOutstanding verification or improvement. The outcome below is proposed work, not an implemented feature. Environment-dependent facts remain \\[TODO: verify\\].\n\n## Source and context\n\n* Code/evidence: olist_cleaner.py prepare_data/load_data; six data/raw inputs.\n* Baseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n* Parent: [Planning and Requirements](<https://linear.app/matthewspace/issue/MAT-32/planning-and-requirements>).\n* Reference: [01 — Planning: Scope, Requirements, and Acceptance](<https://linear.app/matthewspace/document/01-planning-scope-requirements-and-acceptance-cc41d9da2691>).\n\n## Process\n\n1. Read the source and identify the relevant input, rule and output.\n2. Resolve the stated policy/environment prerequisite before changing or operating the system.\n3. Collect the result needed by the acceptance checklist; preserve dates, environment and limitations.\n\n## Acceptance criteria\n\n- [ ] Verify source timezone and dataset usage terms \\[TODO: verify\\].\n- [ ] Document correction handling for changed source records.\n- [ ] Define how quarantine is reviewed without changing money to force balance.\n\n## Evidence to attach\n\nAttach the decision or change reference and actual verification output. Do not mark Done based only on a plan, a supplied script or an old measurement.\n\n## Scope boundary\n\nNo production action, secret disclosure or implementation is performed by creating this issue. Use the linked runbook's isolated/disposable environment for any future execution.",
+      "parentId": "MAT-32",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "86dd9f68-af70-4d95-bf2a-8f599d0f4b4a",
+        "name": "01 — Planning and Scope"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-46/confirm-source-timezone-dataset-provenance-and-correction-policy"
+    },
+    {
+      "id": "MAT-45",
+      "uuid": "1d5067c0-1d83-486c-acec-6ae88b30675d",
+      "title": "Define acceptance gates and close the reporting scope gap",
+      "description": "## Purpose\n\nFR-03 mentions net freight margins and transit aggregation, while SQL supplies GMV, order count and allocated freight.\n\n## Current state\n\nOutstanding verification or improvement. The outcome below is proposed work, not an implemented feature. Environment-dependent facts remain \\[TODO: verify\\].\n\n## Source and context\n\n* Code/evidence: docs/01_business_requirements.md FR-03; queries/seller_analytics.sql.\n* Baseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n* Parent: [Planning and Requirements](<https://linear.app/matthewspace/issue/MAT-32/planning-and-requirements>).\n* Reference: [01 — Planning: Scope, Requirements, and Acceptance](<https://linear.app/matthewspace/document/01-planning-scope-requirements-and-acceptance-cc41d9da2691>).\n\n## Process\n\n1. Read the source and identify the relevant input, rule and output.\n2. Resolve the stated policy/environment prerequisite before changing or operating the system.\n3. Collect the result needed by the acceptance checklist; preserve dates, environment and limitations.\n\n## Acceptance criteria\n\n- [ ] Decide whether to narrow FR-03 or separately implement missing metrics.\n- [ ] Define a reproducible workload and timing boundary.\n- [ ] Keep unaccepted targets visible.\n\n## Evidence to attach\n\nAttach the decision or change reference and actual verification output. Do not mark Done based only on a plan, a supplied script or an old measurement.\n\n## Scope boundary\n\nNo production action, secret disclosure or implementation is performed by creating this issue. Use the linked runbook's isolated/disposable environment for any future execution.",
+      "parentId": "MAT-32",
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "86dd9f68-af70-4d95-bf2a-8f599d0f4b4a",
+        "name": "01 — Planning and Scope"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-45/define-acceptance-gates-and-close-the-reporting-scope-gap"
+    },
+    {
+      "id": "MAT-44",
+      "uuid": "4457acf3-25aa-40c7-a319-1ab3ac3187cf",
+      "title": "Review stakeholders, scope and requirements",
+      "description": "## Purpose\n\nExplain the buyer-identity and cross-file integrity problems; map functional and non-functional requirements to existing artifacts.\n\n## Current state\n\nThe relevant code or reference exists. This issue is a walkthrough and acceptance review, not a request to rebuild it.\n\n## Source and context\n\n* Code/evidence: docs/01_business_requirements.md; docs/sdlc-2026-10-24/01-planning.md.\n* Baseline: b9ebe6284264beadb1ee4599cc7d567466efc4eb; reviewed October 27, 2026.\n* Parent: [Planning and Requirements](<https://linear.app/matthewspace/issue/MAT-32/planning-and-requirements>).\n* Reference: [01 — Planning: Scope, Requirements, and Acceptance](<https://linear.app/matthewspace/document/01-planning-scope-requirements-and-acceptance-cc41d9da2691>).\n\n## Process\n\n1. Read the source and identify the relevant input, rule and output.\n2. Trace the behavior and its tests; explain the design tradeoff.\n3. Collect the result needed by the acceptance checklist; preserve dates, environment and limitations.\n\n## Acceptance criteria\n\n- [ ] Separate recruiter, employer and owner needs.\n- [ ] Retain explicit exclusions.\n- [ ] Confirm requirement-to-code links.\n\n## Evidence to attach\n\nAdd a concise walkthrough plus source/test/diagram references. Cite stored measurements with their original date; do not claim a new test run.\n\n## Scope boundary\n\nNo production action, secret disclosure or implementation is performed by creating this issue. Use the linked runbook's isolated/disposable environment for any future execution.",
+      "parentId": "MAT-32",
+      "status": "In Review",
+      "projectMilestone": {
+        "id": "86dd9f68-af70-4d95-bf2a-8f599d0f4b4a",
+        "name": "01 — Planning and Scope"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-44/review-stakeholders-scope-and-requirements"
+    },
+    {
+      "id": "MAT-32",
+      "uuid": "98769d44-3ca5-4486-b15c-156e79843492",
+      "title": "Planning and Requirements",
+      "description": "## Outcome\n\nConnect the portfolio objective to explicit scope, requirements, risks and acceptance.\n\n## Current context\n\nReviewed October 27, 2026 against commit b9ebe6284264beadb1ee4599cc7d567466efc4eb. This parent groups explanation, review and follow-up work. Existing code is not being represented as newly implemented today.\n\n## Breakdown\n\n1. Review stakeholders, scope and requirements — existing implementation walkthrough; acceptance review pending.\n2. Define acceptance gates and close the reporting scope gap — outstanding verification or improvement.\n3. Confirm source timezone, dataset provenance and correction policy — outstanding verification or improvement.\n4. Build the change-planning and risk review workflow — existing implementation walkthrough; acceptance review pending.\n\n## Review sequence\n\nRead the reference → follow each child in order → attach relevant evidence → resolve remaining decisions → accept this parent.\n\n## Parent acceptance\n\n- [ ] Every child has a clear result and source reference.\n- [ ] Existing implementation and proposed work remain distinct.\n- [ ] Verification evidence supports each accepted claim.\n- [ ] Open risks and unmet targets remain visible.\n\n## Reference\n\n[01 — Planning: Scope, Requirements, and Acceptance](<https://linear.app/matthewspace/document/01-planning-scope-requirements-and-acceptance-cc41d9da2691>)\n\n## Status policy\n\nParent starts Todo. Existing-code walkthrough children start In Review; gap children start Todo. These are current review states, not historical implementation dates. Do not mark this parent Done until child acceptance is complete.",
+      "parentId": null,
+      "status": "Todo",
+      "projectMilestone": {
+        "id": "86dd9f68-af70-4d95-bf2a-8f599d0f4b4a",
+        "name": "01 — Planning and Scope"
+      },
+      "url": "https://linear.app/matthewspace/issue/MAT-32/planning-and-requirements"
+    }
+  ]
+}
