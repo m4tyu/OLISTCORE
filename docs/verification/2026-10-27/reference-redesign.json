@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-27",
+  "scope": "Local synthetic-data dashboard redesign using user-supplied e-commerce admin reference",
+  "visual_changes": [
+    "Orange accents",
+    "Warm beige outer frame",
+    "Compact sidebar and KPI cards",
+    "Three-column analytical card grid",
+    "Category donut",
+    "Delivered-order share semicircle",
+    "Seller-state bars",
+    "Compact order-status distribution"
+  ],
+  "automated_tests": {
+    "analytics_passed": 17,
+    "preview_server_passed": 5,
+    "failed": 0
+  },
+  "browser_checks": [
+    "Header seller search Enter opens filtered seller page",
+    "Date-range change updates new analytical widgets",
+    "Category totals reconcile to GMV",
+    "Desktop 1440x1000",
+    "Mobile 390x844 without page overflow",
+    "No console errors on final page"
+  ],
+  "boundaries": [
+    "Synthetic category assignments only",
+    "No visitor/conversion/cart/traffic metrics fabricated",
+    "No actual business target invented",
+    "No backend, database or credential changes",
+    "Live analytics API integration pending"
+  ],
+  "screenshots": [
+    "output/frontend/reference-orange-desktop.png",
+    "output/frontend/reference-orange-mobile.png"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-27",
+  "node_tests": 25,
+  "python_report_and_server_tests": 20,
+  "browser": {
+    "pareto": "7 of 12 sellers, 83.4% cumulative share",
+    "cohorts": {
+      "buyers": 1058,
+      "repeat_buyers": 65,
+      "cohorts": 8,
+      "masked_future_cells": 60
+    },
+    "quality": {
+      "runs": 5,
+      "selected_loaded_run": "e200bd69-c834-4cf0-8bb3-1b850c6274c4",
+      "source_orders": 99441,
+      "accepted_orders": 98067,
+      "excluded_orders": 1374,
+      "rejection_events": 4352,
+      "normalization_events": 1844,
+      "dry_run_inserted_counts": "displayed as dash"
+    },
+    "mobile": "390x844; no page-level horizontal overflow; heatmap scrolls internally",
+    "console_errors": []
+  },
+  "sources": {
+    "pareto": "synthetic fixture",
+    "cohorts": "synthetic canonical identities",
+    "quality": "actual local saved ingestion reports"
+  },
+  "database_changed": false
+}

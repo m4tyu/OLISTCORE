@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-27",
+  "branch": "codex/analytics-dashboard",
+  "mode": "local synthetic-data frontend preview",
+  "automated_tests": {
+    "node_analytics": {
+      "passed": 14,
+      "failed": 0
+    },
+    "python_preview_server": {
+      "passed": 5,
+      "failed": 0
+    }
+  },
+  "browser_checks": [
+    "Overview initial rendering",
+    "GMV/orders toggle",
+    "Seller search",
+    "Out-of-range empty state",
+    "Reversed-date rejection",
+    "Date preset and apply",
+    "Quality run scope and disabled date filter",
+    "Metric guide and Escape close",
+    "Sample CSV download",
+    "Forced load failure and successful retry",
+    "390x844 mobile layout and metric-guide access",
+    "1440x1000 desktop layout",
+    "No page-level horizontal overflow",
+    "No browser errors on final preview"
+  ],
+  "sample_default_range": {
+    "start": "2018-01-01",
+    "end": "2018-08-31",
+    "all_orders": 1467,
+    "eligible_orders": 1335,
+    "gmv_cents": 34407261
+  },
+  "boundaries": [
+    "No live API/database integration",
+    "No database writes or schema changes",
+    "Backend tests not rerun because backend code is unchanged",
+    "No Git commit, push or hosted deployment",
+    "Real analytics performance requirement still open"
+  ],
+  "screenshots": [
+    "output/frontend/overview-desktop.png",
+    "output/frontend/overview-mobile.png"
+  ]
+}
