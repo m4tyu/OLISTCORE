@@ -1,4 +1,4 @@
-import { aggregate, comparison, monthlyCsv, validateDataset, validateRange, STATUS_ORDER, sellerPareto, buyerCohorts, qualityCsv, paretoBins } from './analytics.mjs';
+import { aggregate, comparison, monthlyCsv, validateDataset, validateRange, STATUS_ORDER, sellerPareto, buyerCohorts, qualityCsv, paretoBins, categorySegments } from './analytics.mjs';
 import { QualityPanel } from './quality.mjs';
 import { LiveInsights } from './live.mjs';
 
@@ -30,8 +30,8 @@ const avatarColors=[['#fff0de','#b96b12'],['#f0ede7','#8d7962'],['#fcebe0','#b77
 const state={data:null,start:'2018-01-01',end:'2018-08-31',chart:'gmv',page:'overview',summary:null,search:'',busy:false};
 const pageInfo={overview:['Overview','Marketplace overview','Your marketplace at a glance. Clear metrics, better decisions.'],sellers:['Seller analytics','Seller analytics','Understand the contributors behind your marketplace performance.'],cohorts:['Buyer cohorts','Do buyers come back?','Explore monthly activity after the first eligible purchase.'],quality:['Data quality','Quality, from the source','Actual ingestion reports, with traceable counts and transparent scope.']};
 let resizeTimer,toastTimer,loadController;
-const live=new LiveInsights(render,()=>{if(!['sellers','cohorts'].includes(state.page))location.hash='sellers';});
-const actualView=()=>live.enabled&&['sellers','cohorts'].includes(state.page);
+const live=new LiveInsights(render,()=>{if(state.page==='quality')location.hash='overview';});
+const actualView=()=>live.enabled&&['overview','sellers','cohorts'].includes(state.page);
 
 function announce(message){$('announcement').textContent=message;}
 function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4000);}
@@ -44,14 +44,14 @@ function changeBadge(current,previous,{rate=false,inverse=false}={}){
  return `<span class="change-badge ${good?'':'negative'}">${delta>=0?'↗':'↘'} ${Math.abs(delta).toFixed(1)}${rate?' pp':'%'}</span><span>vs. previous period</span>`;
 }
 function renderKpis(summary){
- const prior=comparison(state.data,state.start,state.end);
+ const prior=actualView()?summary.previous:comparison(state.data,state.start,state.end);
  const cards=[
  ['Booked GMV',money(summary.gmvCents),'wallet','Item prices only; excludes freight and canceled/unavailable orders.',summary.gmvCents,prior?.gmvCents??null,false,false,'currency'],
  ['Eligible orders',number(summary.eligibleOrders),'cart','Distinct orders in the same scope as booked GMV.',summary.eligibleOrders,prior?.eligibleOrders??null,false,false,''],
  ['Average order value',summary.aovCents===null?'—':money(summary.aovCents),'trend','Booked GMV divided by eligible order count.',summary.aovCents,prior?.aovCents??null,false,false,'currency'],
  ['Cancellation rate',percent(summary.cancellationRate),'cancel','Canceled orders divided by all orders purchased in the selected range.',summary.cancellationRate,prior?.cancellationRate??null,true,true,'']
  ];
- $('kpi-grid').innerHTML=cards.map(([label,value,name,definition,current,previous,rate,inverse,style])=>`<article class="kpi-card"><div class="kpi-head"><span class="kpi-label-wrap">${label}<span class="metric-info" tabindex="0" role="img" aria-label="${definition}" title="${definition}">${icon('info')}</span></span><span class="kpi-icon">${icon(name)}</span></div><div class="kpi-value ${style}">${value}</div><div class="kpi-bottom" title="${prior?`${dateLabel(prior.start)} – ${dateLabel(prior.end)}`:'A complete previous period is not available in this sample.'}">${changeBadge(current,previous,{rate,inverse})}</div></article>`).join('');
+ $('kpi-grid').innerHTML=cards.map(([label,value,name,definition,current,previous,rate,inverse,style])=>`<article class="kpi-card"><div class="kpi-head"><span class="kpi-label-wrap">${label}<span class="metric-info" tabindex="0" role="img" aria-label="${definition}" title="${definition}">${icon('info')}</span></span><span class="kpi-icon">${icon(name)}</span></div><div class="kpi-value ${style}">${value}</div><div class="kpi-bottom" title="${prior?`${dateLabel(prior.start)} – ${dateLabel(prior.end)}`:'A complete previous period is not available in the selected source.'}">${changeBadge(current,previous,{rate,inverse})}</div></article>`).join('');
 }
 function renderChart(){
  const summary=state.summary;if(!summary)return;
@@ -87,17 +87,19 @@ function renderSellers(){
 }
 function renderStatuses(summary){
  const total=summary.totalOrders;
- $('status-summary').innerHTML=`<div class="status-overview"><strong>${number(total)}</strong><span>orders in this purchase range</span></div><div class="status-stack" role="img" aria-label="Order status distribution for ${number(total)} orders">${STATUS_ORDER.map(status=>`<span style="width:${summary.statusCounts[status]/total*100}%;background:${statusColors[status]}" title="${status}: ${summary.statusCounts[status]}"></span>`).join('')}</div><div class="status-list">${STATUS_ORDER.map(status=>`<div class="status-item"><i style="background:${statusColors[status]}"></i><span>${status[0].toUpperCase()+status.slice(1)}</span><strong>${number(summary.statusCounts[status])}</strong></div>`).join('')}</div>`;
+ $('status-summary').innerHTML=`<div class="status-overview"><strong>${number(total)}</strong><span>orders in this purchase range</span></div><div class="status-stack" role="img" aria-label="Order status distribution for ${number(total)} orders">${STATUS_ORDER.map(status=>`<span style="width:${(total?summary.statusCounts[status]/total*100:0)}%;background:${statusColors[status]}" title="${status}: ${summary.statusCounts[status]}"></span>`).join('')}</div><div class="status-list">${STATUS_ORDER.map(status=>`<div class="status-item"><i style="background:${statusColors[status]}"></i><span>${status[0].toUpperCase()+status.slice(1)}</span><strong>${number(summary.statusCounts[status])}</strong></div>`).join('')}</div>`;
 }
 function renderBreakdowns(summary){
+ $('category-source-note').textContent=actualView()?'Recorded product categories · Smaller categories grouped · Freight excluded':'Synthetic item categories · Freight excluded';
  const delivered=summary.statusCounts.delivered,total=summary.totalOrders,rate=total?delivered/total:0;
  const arcLength=Math.PI*100;
  $('delivery-gauge').innerHTML=`<div class="delivery-visual"><svg viewBox="0 0 240 145" role="img" aria-label="${percent(rate)} of selected orders currently delivered"><path d="M20 125 A100 100 0 0 1 220 125" fill="none" stroke="#ffe5c7" stroke-width="22"/><path d="M20 125 A100 100 0 0 1 220 125" fill="none" stroke="#ff8800" stroke-width="22" stroke-dasharray="${rate*arcLength} ${arcLength}"/></svg><div class="delivery-value"><strong>${percent(rate)}</strong><small>Delivered orders</small></div></div><div class="delivery-caption">${number(delivered)} orders have reached delivery.</div><div class="delivery-totals"><div><small>Delivered</small><strong>${number(delivered)}</strong></div><div><small>All orders</small><strong>${number(total)}</strong></div></div>`;
+ const categories=categorySegments(summary.categories);
  const palette=['#ff8800','#ffad4f','#ffc481','#ffd5a8','#ffe6ca'];
  const radius=57,circ=2*Math.PI*radius;let offset=0;
- const segments=summary.categories.map((category,i)=>{const length=summary.gmvCents?category.gmvCents/summary.gmvCents*circ:0;const result=`<circle cx="78" cy="78" r="${radius}" fill="none" stroke="${palette[i%palette.length]}" stroke-width="13" stroke-dasharray="${Math.max(0,length-3)} ${circ-Math.max(0,length-3)}" stroke-dashoffset="${-offset}" transform="rotate(-90 78 78)"/>`;offset+=length;return result;}).join('');
+ const segments=categories.map((category,i)=>{const length=summary.gmvCents?category.gmvCents/summary.gmvCents*circ:0;const result=`<circle cx="78" cy="78" r="${radius}" fill="none" stroke="${palette[i%palette.length]}" stroke-width="13" stroke-dasharray="${Math.max(0,length-3)} ${circ-Math.max(0,length-3)}" stroke-dashoffset="${-offset}" transform="rotate(-90 78 78)"/>`;offset+=length;return result;}).join('');
  const compactGmv='R$ '+new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(summary.gmvCents/100);
- $('category-summary').innerHTML=`<div class="category-donut"><svg viewBox="0 0 156 156" role="img" aria-label="Category GMV totals ${money(summary.gmvCents)}"><circle cx="78" cy="78" r="57" fill="none" stroke="#f0ece7" stroke-width="13"/>${segments}</svg><div><small>Booked GMV</small><strong title="${money(summary.gmvCents)}">${compactGmv}</strong></div></div><div class="category-legend">${summary.categories.map((category,i)=>`<div><i style="background:${palette[i%palette.length]}"></i><span>${escape(category.name)}</span><strong>${money(category.gmvCents)}</strong></div>`).join('')||'<p>No eligible category value in this range.</p>'}</div>`;
+ $('category-summary').innerHTML=`<div class="category-donut"><svg viewBox="0 0 156 156" role="img" aria-label="Category GMV totals ${money(summary.gmvCents)}"><circle cx="78" cy="78" r="57" fill="none" stroke="#f0ece7" stroke-width="13"/>${segments}</svg><div><small>Booked GMV</small><strong title="${money(summary.gmvCents)}">${compactGmv}</strong></div></div><div class="category-legend">${categories.map((category,i)=>`<div><i style="background:${palette[i%palette.length]}"></i><span>${escape(category.name)}</span><strong>${money(category.gmvCents)}</strong></div>`).join('')||'<p>No eligible category value in this range.</p>'}</div>`;
  $('region-summary').innerHTML=`<div class="region-total"><strong>${summary.regions.length}</strong><span>seller states represented</span></div><div class="region-list">${summary.regions.slice(0,5).map(region=>{const share=summary.gmvCents?region.gmvCents/summary.gmvCents:0;return `<div class="region-row"><div><span>${escape(region.state)}</span><strong>${percent(share)}</strong></div><div class="region-bar"><i style="width:${share*100}%"></i></div></div>`;}).join('')||'<p>No eligible item value in this range.</p>'}</div>`;
 }
 const qualityPanel=new QualityPanel(()=>{
@@ -109,7 +111,7 @@ const qualityPanel=new QualityPanel(()=>{
 function updateSource(){
  if(actualView()){
   $('source-indicator').innerHTML='<i></i>Actual PostgreSQL';$('source-indicator').classList.add('actual-pill');
-  $('source-message').textContent='Actual PostgreSQL aggregates. Analyst access required; query results are read-only. Overview remains sample-based; Data Quality uses saved ingestion reports.';
+  $('source-message').textContent='Actual PostgreSQL aggregates. Analyst access required; query results are read-only. Overview, sellers and cohorts use the connected database; Data Quality uses saved ingestion reports.';
   $('footer-source').textContent='Local development · Actual PostgreSQL query · No database writes';return;
  }
  const actual=state.page==='quality';
@@ -146,7 +148,7 @@ function renderCohorts(result=buyerCohorts(state.data,state.start,state.end)){
 }
 function render(){
  if(actualView()){renderActual();return;}
- $('analytics-status').textContent=live.enabled?'Actual connection enabled for sellers and cohorts. Overview remains sample; Data Quality uses saved reports.':'Sample mode. Enter an analyst token to query PostgreSQL sellers and cohorts. Tokens stay in tab memory only.';
+ $('analytics-status').textContent=live.enabled?'Actual connection enabled for Overview, sellers and cohorts. Data Quality uses saved reports.':'Sample mode. Enter an analyst token to query PostgreSQL Overview, sellers and cohorts. Tokens stay in tab memory only.';
  $('loading-state').querySelector('p').textContent='Preparing your sample workspace…';
  if(state.page==='quality'){
   updateSource();$('filter-summary').textContent='Actual ingestion run';$('range-label').textContent='Run-level report';
@@ -180,7 +182,7 @@ function navigate(){
 }
 function renderActual(){
  updateSource();$('range-label').textContent=`${dateLabel(state.start)} – ${dateLabel(state.end)}`;
- $('filter-summary').textContent=state.page==='cohorts'?'First-observed purchase window':'Actual seller purchase window';
+ $('filter-summary').textContent=state.page==='cohorts'?'First-observed purchase window':state.page==='overview'?'Actual marketplace purchase window':'Actual seller purchase window';
  $('date-toggle').disabled=false;
  const payload=live.read(state.page,state.start,state.end);
  $('dashboard-content').hidden=!payload;$('loading-state').hidden=!!payload||!!live.failure;
@@ -190,24 +192,27 @@ function renderActual(){
  $('analytics-status').textContent=live.failure?.message||(payload?`Actual PostgreSQL · queried ${payload.meta.queried_at} · coverage ${payload.meta.coverage_start||'empty'} through ${payload.meta.coverage_end||'empty'}. Refresh to query again.`:'Loading actual PostgreSQL results. No sample fallback is used.');
  if(!payload){state.summary=null;state.cohortSummary=null;return;}
  document.querySelectorAll('.dashboard-page').forEach(page=>page.hidden=page.id!==state.page+'-page');
- if(state.page==='sellers'){state.summary=payload;renderSellers();renderPareto();}else{state.summary=null;renderCohorts(payload);}
+ if(state.page==='overview'){
+  state.summary=payload;renderKpis(payload);renderChart();
+  $('top-sellers-table').innerHTML=sellerTable(payload.sellers.slice(0,5));renderStatuses(payload);renderBreakdowns(payload);
+ }else if(state.page==='sellers'){state.summary=payload;renderSellers();renderPareto();}else{state.summary=null;renderCohorts(payload);}
  announce('Actual PostgreSQL aggregates loaded.');
 }
 async function load(){
- if(state.busy)return;state.busy=true;if(state.page!=='quality'){$('loading-state').hidden=false;$('error-state').hidden=true;$('empty-state').hidden=true;$('dashboard-content').hidden=true;$('export-button').disabled=true;$('date-toggle').disabled=true;}
+ if(state.busy)return;state.busy=true;if(state.page!=='quality'&&!actualView()){$('loading-state').hidden=false;$('error-state').hidden=true;$('empty-state').hidden=true;$('dashboard-content').hidden=true;$('export-button').disabled=true;$('date-toggle').disabled=true;}
  loadController=new AbortController();const timeout=setTimeout(()=>loadController.abort(),10000);
  try{const response=await fetch('./fixtures/sample-orders.json',{signal:loadController.signal,cache:'no-store'});if(!response.ok)throw new Error('The sample dataset could not be retrieved.');state.data=validateDataset(await response.json());render();}
- catch(error){if(state.page==='quality'){announce('Sample charts are unavailable; actual quality reports remain separate.');return;}$('loading-state').hidden=true;$('error-state').hidden=false;$('load-error').textContent=error.name==='AbortError'?'Loading took too long. Check the local server and try again.':error.message;announce('Sample data could not be loaded.');}
+ catch(error){if(state.page==='quality'||actualView()){announce('Sample charts are unavailable; actual sources remain separate.');return;}$('loading-state').hidden=true;$('error-state').hidden=false;$('load-error').textContent=error.name==='AbortError'?'Loading took too long. Check the local server and try again.':error.message;announce('Sample data could not be loaded.');}
  finally{clearTimeout(timeout);state.busy=false;}
 }
 $('date-toggle').addEventListener('click',()=>datePanel($('date-panel').hidden));$('date-cancel').addEventListener('click',()=>datePanel(false));
 $('date-panel').addEventListener('submit',event=>{event.preventDefault();const start=$('date-start').value,end=$('date-end').value;try{validateRange(start,end);if(!actualView())aggregate(state.data,start,end);state.start=start;state.end=end;datePanel(false);render();}catch(error){$('date-error').textContent=error.message;}});
-document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{const preset=button.dataset.preset;$('date-start').value=preset==='all'?state.data.meta.start:preset==='last6'?'2018-03-01':'2018-01-01';$('date-end').value=state.data.meta.end;$('date-error').textContent='';}));
+document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{const preset=button.dataset.preset;$('date-start').value=preset==='all'?state.data.meta.start:preset==='last6'?'2018-03-01':'2018-01-01';$('date-end').value=actualView()?'2018-08-31':state.data.meta.end;$('date-error').textContent='';}));
 document.addEventListener('click',event=>{if(!$('date-panel').hidden&&!event.target.closest('.date-control')){$('date-panel').hidden=true;$('date-toggle').setAttribute('aria-expanded','false');}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('date-panel').hidden)datePanel(false);});
 document.querySelectorAll('[data-chart]').forEach(button=>button.addEventListener('click',()=>{state.chart=button.dataset.chart;renderChart();}));
 $('seller-search').addEventListener('input',event=>{state.search=event.target.value;$('global-seller-search').value=event.target.value;renderSellers();});
-$('global-seller-search').addEventListener('keydown',event=>{if(event.key==='Enter'&&state.data){event.preventDefault();state.search=event.target.value.trim();$('seller-search').value=state.search;if(state.page==='sellers')renderSellers();else location.hash='sellers';}});
+$('global-seller-search').addEventListener('keydown',event=>{if(event.key==='Enter'&&(state.data||actualView())){event.preventDefault();state.search=event.target.value.trim();$('seller-search').value=state.search;if(state.page==='sellers'&&state.summary)renderSellers();else location.hash='sellers';}});
 $('reset-range').addEventListener('click',()=>{state.start=state.data.meta.start;state.end=state.data.meta.end;render();});
 $('retry-button').addEventListener('click',()=>{if(actualView()){live.failure=null;live.cache.clear();render();}else load();});
 document.querySelectorAll('[data-open-definitions]').forEach(button=>button.addEventListener('click',()=>$('definitions-dialog').showModal()));
@@ -217,7 +222,7 @@ $('export-button').addEventListener('click',()=>{
  if(state.page==='quality'&&!qualityPanel.report)return;
  if(state.page==='cohorts'&&!state.cohortSummary)return;
  if(!['quality','cohorts'].includes(state.page)&&!state.summary)return;
- let csv=state.page==='quality'?qualityCsv(qualityPanel.report):state.page==='overview'?monthlyCsv(state.summary):'';
+ let csv=state.page==='quality'?qualityCsv(qualityPanel.report):state.page==='overview'?monthlyCsv(state.summary,actualView()?'postgresql':'sample'):'';
  if(state.page==='sellers')csv=['data_mode,seller,state,eligible_orders,gmv_brl,allocated_freight_brl',...state.summary.sellers.filter(s=>(s.name+' '+s.state).toLowerCase().includes(state.search.toLowerCase())).map(s=>`${actualView()?'postgresql':'sample'},${s.name},${s.state},${s.orderCount},${(s.gmvCents/100).toFixed(2)},${(s.freightCents/100).toFixed(2)}`)].join('\r\n');
  if(state.page==='quality')csv=qualityCsv(qualityPanel.report);
  if(state.page==='cohorts')csv=['data_mode,cohort,buyers,month_age,active_buyers,rate,observed,partial',...state.cohortSummary.rows.flatMap(row=>row.cells.map(cell=>`${actualView()?'postgresql':'sample'},${row.month},${row.size},${cell.age},${cell.count??''},${cell.rate??''},${cell.rate!==null},${cell.partial}`))].join('\r\n');

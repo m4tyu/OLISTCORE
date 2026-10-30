@@ -27,7 +27,7 @@ Existing databases need the adoption/upgrade procedure in [operations](docs/06_o
 .\venv\Scripts\python.exe scripts/serve_dashboard.py
 ```
 
-Open http://127.0.0.1:5173 in your browser. This is a separate local dashboard. Sample mode and saved ingestion reports run without PostgreSQL or FastAPI. Seller Pareto and buyer cohorts can optionally query actual PostgreSQL aggregates through analyst-only API endpoints. Overview remains sample-based; buyer tokens cannot grant analyst access. See [live analytics setup](docs/10_live_analytics.md). Stop it with Ctrl+C. Existing API routes remain on port 8000.
+Open http://127.0.0.1:5173 in your browser. This is a separate local dashboard. Sample mode and saved ingestion reports run without PostgreSQL or FastAPI. Overview, Seller Pareto and buyer cohorts can optionally query actual PostgreSQL aggregates through analyst-only API endpoints. Buyer tokens cannot grant analyst access. See [actual Overview setup and verification](docs/11_overview_postgresql.md) and [analyst analytics setup](docs/10_live_analytics.md). Stop it with Ctrl+C. Existing API routes remain on port 8000.
 
 The Overview has date-filtered KPI cards, GMV/orders trend, top sellers and current order statuses. Seller search, seller Pareto concentration, repeat-buyer cohort heatmaps, actual ingestion-run quality summaries, metric definitions, CSV exports and load/error/empty states are included. Quality reports are saved run evidence, not a live database audit. See [analytical views](docs/09_analytical_views.md) for sources and definitions. For implementation, metric scope and integration boundaries, see [frontend preview](docs/08_frontend_preview.md).
 

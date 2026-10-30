@@ -12,7 +12,10 @@ router = APIRouter(prefix='/api/v1/analytics', tags=['Analyst analytics'])
 ROOT = Path(__file__).resolve().parents[2]
 SELLERS_SQL = (ROOT/'queries/dashboard_sellers.sql').read_text(encoding='utf-8')
 COHORTS_SQL = (ROOT/'queries/dashboard_cohorts.sql').read_text(encoding='utf-8')
+OVERVIEW_SQL = (ROOT/'queries/dashboard_overview.sql').read_text(encoding='utf-8')
+OVERVIEW_KPI_SQL = (ROOT/'queries/dashboard_overview_kpis.sql').read_text(encoding='utf-8')
 SAFE_INTEGER = 2**53-1
+STATUSES = ('delivered','shipped','processing','approved','created','invoiced','canceled','unavailable')
 
 
 def bounds(start: date, end: date):
@@ -45,6 +48,61 @@ async def metadata(cur):
             'history_note': 'First purchase means first observed eligible purchase in available database history. Current statuses are used.'}
 
 
+def seller_rows(records):
+    return [{'id': str(sid), 'name': 'Seller '+str(sid), 'city': city or 'Unknown',
+             'state': (state or '').strip(), 'orderCount': count, 'gmvCents': cents(gmv),
+             'freightCents': cents(freight)} for sid, city, state, count, gmv, freight in records]
+
+
+def overview_rows(records):
+    result = {'totalOrders': 0, 'gmvCents': 0, 'freightCents': 0,
+              'statusCounts': dict.fromkeys(STATUSES, 0), 'months': [], 'categories': [], 'regions': []}
+    for section, key, count, gmv, freight in records:
+        if section == 'total':
+            result.update(totalOrders=count, gmvCents=cents(gmv), freightCents=cents(freight))
+        elif section == 'status': result['statusCounts'][key] = count
+        elif section == 'month': result['months'].append({'month': key, 'orderCount': count, 'gmvCents': cents(gmv)})
+        elif section == 'category': result['categories'].append({'name': key, 'gmvCents': cents(gmv)})
+        elif section == 'region': result['regions'].append({'state': key, 'gmvCents': cents(gmv)})
+    eligible = sum(count for status, count in result['statusCounts'].items() if status not in {'canceled','unavailable'})
+    result.update(eligibleOrders=eligible, aovCents=result['gmvCents']/eligible if eligible else None,
+                  cancellationRate=result['statusCounts']['canceled']/result['totalOrders'] if result['totalOrders'] else None)
+    result['months'].sort(key=lambda row: row['month'])
+    for field, label in [('categories','name'),('regions','state')]:
+        result[field].sort(key=lambda row: (-row['gmvCents'], row[label]))
+    return result
+
+
+@router.get('/overview')
+async def overview(response: Response, start: date, end: date, analyst: UUID = Depends(current_analyst)):
+    params = bounds(start, end)
+    response.headers['Cache-Control'] = 'no-store'
+    async with get_db_connection() as conn:
+        async with conn.cursor() as cur:
+            await begin(cur)
+            meta = await metadata(cur)
+            await cur.execute(OVERVIEW_SQL, params)
+            result = overview_rows(await cur.fetchall())
+            await cur.execute(SELLERS_SQL, params)
+            result['sellers'] = seller_rows(await cur.fetchall())
+            prior = None
+            try:
+                prior_end = start-timedelta(days=1)
+                prior_start = start-timedelta(days=(end-start).days+1)
+            except OverflowError:
+                prior_start = prior_end = None
+            if (prior_start and meta['coverage_start'] and meta['coverage_end'] and
+                prior_start >= date.fromisoformat(meta['coverage_start']) and prior_end <= date.fromisoformat(meta['coverage_end'])):
+                await cur.execute(OVERVIEW_KPI_SQL, bounds(prior_start, prior_end))
+                total, eligible, canceled, gmv = await cur.fetchone()
+                amount = cents(gmv)
+                prior = {'start': prior_start.isoformat(), 'end': prior_end.isoformat(),
+                         'gmvCents': amount, 'eligibleOrders': eligible, 'aovCents': amount/eligible if eligible else None,
+                         'cancellationRate': canceled/total if total else None}
+    result.update(meta=meta, start=start.isoformat(), end=end.isoformat(), previous=prior)
+    return result
+
+
 @router.get('/sellers')
 async def sellers(response: Response, start: date, end: date, analyst: UUID = Depends(current_analyst)):
     params = bounds(start, end)
@@ -55,9 +113,7 @@ async def sellers(response: Response, start: date, end: date, analyst: UUID = De
             meta = await metadata(cur)
             await cur.execute(SELLERS_SQL, params)
             records = await cur.fetchall()
-    rows = [{'id': str(sid), 'name': 'Seller '+str(sid), 'city': city or 'Unknown',
-             'state': (state or '').strip(), 'orderCount': count, 'gmvCents': cents(gmv),
-             'freightCents': cents(freight)} for sid, city, state, count, gmv, freight in records]
+    rows = seller_rows(records)
     total = sum(row['gmvCents'] for row in rows)
     if total > SAFE_INTEGER:
         raise HTTPException(422, 'Aggregate exceeds exact browser monetary precision')

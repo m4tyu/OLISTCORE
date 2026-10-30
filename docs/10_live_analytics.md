@@ -1,5 +1,7 @@
 # Actual PostgreSQL analytics - October 28, 2026
 
+Update on October 30, 2026: [Overview PostgreSQL integration](11_overview_postgresql.md) supersedes the earlier sample-only Overview boundary below. The report below records the October 28 milestone.
+
 ## Outcome and saved milestone
 
 The frontend checkpoint was committed as a5df143 and pushed to origin/codex/analytics-dashboard. New work adds authenticated read-only seller and cohort endpoints, a fixed local proxy, explicit actual/sample selection, SQL/Python reconciliation and reproducible benchmarks. No persistent database records, credentials or migrations were changed.

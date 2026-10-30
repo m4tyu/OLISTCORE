@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-30",
+  "python_unit_api_server_tests": 75,
+  "javascript_tests": 31,
+  "postgresql_temporary_table_tests": 3,
+  "browser": {
+    "actual_overview_kpis": "matched independent PostgreSQL/Python calculations",
+    "jan_only_gmv_brl": "931861.26",
+    "jan_only_eligible_orders": 7102,
+    "empty_2019_range": "zero counts; null ratios display dashes; no NaN/Infinity; source remains actual",
+    "chart_switch": "53228 eligible orders",
+    "category_source": "recorded categories, top four plus remainder",
+    "mobile_width": 390,
+    "mobile_page_scroll_width": 375,
+    "invalid_token": "chart hidden; export disabled; no sample fallback",
+    "sample_recovery": "explicit button restored labeled sample KPIs",
+    "console_errors": []
+  },
+  "csv": "JavaScript calculation/source tests; browser download not exercised",
+  "database_persistent_changes": false
+}

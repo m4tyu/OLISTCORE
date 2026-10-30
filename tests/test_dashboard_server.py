@@ -74,13 +74,14 @@ def analytics_upstream(monkeypatch):
     try:yield captured
     finally:server.shutdown();server.server_close();thread.join(timeout=5)
 
-def test_analytics_proxy_forwards_only_fixed_route_query_and_header(preview_url,analytics_upstream):
+@pytest.mark.parametrize('endpoint',['overview','sellers'])
+def test_analytics_proxy_forwards_only_fixed_route_query_and_header(preview_url,analytics_upstream,endpoint):
     import json
-    request=Request(preview_url+'/api/analytics/sellers?start=2018-01-01&end=2018-08-31',headers={'Authorization':'Bearer local-test-token'})
+    request=Request(preview_url+f'/api/analytics/{endpoint}?start=2018-01-01&end=2018-08-31',headers={'Authorization':'Bearer local-test-token'})
     with urlopen(request,timeout=5) as response:
         assert json.load(response)['meta']['source']=='postgresql'
         assert response.headers['Cache-Control']=='no-store'
-    assert analytics_upstream=={'path':'/api/v1/analytics/sellers?start=2018-01-01&end=2018-08-31','authorization':'Bearer local-test-token'}
+    assert analytics_upstream=={'path':f'/api/v1/analytics/{endpoint}?start=2018-01-01&end=2018-08-31','authorization':'Bearer local-test-token'}
 
 @pytest.mark.parametrize('path,headers,code',[
     ('/api/analytics/sellers',{},401),

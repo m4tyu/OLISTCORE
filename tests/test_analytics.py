@@ -21,7 +21,7 @@ def headers(role='analyst',expired=False):
     claims={'sub':PRINCIPAL,'role':role,'exp':datetime.now(timezone.utc)+timedelta(minutes=-1 if expired else 5),'iss':settings.JWT_ISSUER,'aud':settings.JWT_AUDIENCE}
     return {'Authorization':'Bearer '+jwt.encode(claims,settings.JWT_SECRET.get_secret_value(),algorithm='HS256')}
 
-@pytest.mark.parametrize('endpoint',['sellers','cohorts'])
+@pytest.mark.parametrize('endpoint',['overview','sellers','cohorts'])
 def test_analyst_access_does_not_accept_buyers_or_expired_tokens(client,endpoint):
     url=f'/api/v1/analytics/{endpoint}?start=2018-01-01&end=2018-08-31'
     assert client.get(url).status_code==401
@@ -87,3 +87,38 @@ def test_browser_monetary_overflow_is_rejected():
     assert cents(Decimal('0.01'))==1
     from fastapi import HTTPException
     with pytest.raises(HTTPException):cents(Decimal('90071992547409.92'))
+
+
+@pytest.mark.parametrize('empty',[False,True])
+def test_overview_snapshot_includes_real_prior_and_no_raw_buyer_rows(client,monkeypatch,empty):
+    from app.routers.analytics import OVERVIEW_SQL,OVERVIEW_KPI_SQL,SELLERS_SQL
+    calls=[]
+    class Cursor:
+        async def __aenter__(self):return self
+        async def __aexit__(self,*args):pass
+        async def execute(self,sql,args=None):self.sql=sql;calls.append((sql,args))
+        async def fetchone(self):
+            if self.sql==OVERVIEW_KPI_SQL:return 2,1,1,Decimal('4.00')
+            return date(2016,9,5),date(2026,10,23),datetime(2026,10,30,tzinfo=timezone.utc)
+        async def fetchall(self):
+            if self.sql==SELLERS_SQL:
+                return [] if empty else [(UUID(PRINCIPAL),'City','SP',1,Decimal('10.10'),Decimal('.20'))]
+            return [('total','',0,0,0),('month','2018-01',0,0,0)] if empty else [
+                ('total','',3,Decimal('10.10'),Decimal('.20')),('status','delivered',1,0,0),('status','canceled',1,0,0),('status','unavailable',1,0,0),
+                ('month','2018-01',1,Decimal('10.10'),0),('category','books',0,Decimal('10.10'),0),('region','SP',0,Decimal('10.10'),0)]
+    class Conn:
+        def cursor(self):return Cursor()
+    @asynccontextmanager
+    async def connection():yield Conn()
+    monkeypatch.setattr('app.routers.analytics.get_db_connection',connection)
+    response=client.get('/api/v1/analytics/overview?start=2018-01-01&end=2018-01-31',headers=headers())
+    assert response.status_code==200,response.text
+    d=response.json();assert response.headers['Cache-Control']=='no-store'
+    assert 'READ ONLY' in calls[0][0]
+    assert d['previous']['gmvCents']==400
+    assert d['previous']['start']=='2017-12-01' and d['previous']['end']=='2017-12-31'
+    assert d['eligibleOrders']==(0 if empty else 1)
+    assert d['gmvCents']==(0 if empty else 1010)
+    assert d['aovCents']==(None if empty else 1010)
+    assert d['cancellationRate']==(None if empty else 1/3)
+    assert 'user_id' not in response.text and 'customer_token' not in response.text

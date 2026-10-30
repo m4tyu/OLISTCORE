@@ -48,11 +48,28 @@ export function validateLivePayload(data,page,start,end){
   if(data?.meta?.source!=='postgresql'||data.start!==start||data.end!==end||!data.meta.queried_at)
     throw new Error('Analytics source or filter does not match the request. No sample fallback was used.');
   const count=n=>Number.isSafeInteger(n)&&n>=0;
-  if(page==='sellers'){
+  if(page==='sellers'||page==='overview'){
     if(!Array.isArray(data.sellers)||!count(data.gmvCents)||data.sellers.some(s=>!count(s.gmvCents)||!count(s.freightCents)||!count(s.orderCount)||typeof s.id!=='string'||typeof s.name!=='string'||typeof s.state!=='string')||data.sellers.reduce((n,s)=>n+s.gmvCents,0)!==data.gmvCents)
       throw new Error('Seller totals failed reconciliation.');
   }else if(!Array.isArray(data.rows)||!count(data.buyers)||!count(data.repeatBuyers)||data.repeatBuyers>data.buyers||data.rows.reduce((n,r)=>n+r.size,0)!==data.buyers){
     throw new Error('Cohort counts failed reconciliation.');
+  }
+  if(page==='overview'){
+    const sum=(rows,key)=>rows.reduce((n,row)=>n+row[key],0);
+    const amountRows=(rows,key)=>Array.isArray(rows)&&rows.every(row=>typeof row[key]==='string'&&count(row.gmvCents));
+    const statuses=['delivered','shipped','processing','approved','created','invoiced','canceled','unavailable'];
+    const validStatuses=data.statusCounts&&statuses.every(key=>count(data.statusCounts[key]))&&Object.keys(data.statusCounts).length===statuses.length;
+    if(!count(data.totalOrders)||!count(data.eligibleOrders)||!count(data.freightCents)||!validStatuses||
+      statuses.reduce((n,key)=>n+data.statusCounts[key],0)!==data.totalOrders||
+      data.totalOrders-data.statusCounts.canceled-data.statusCounts.unavailable!==data.eligibleOrders||
+      !amountRows(data.months,'month')||!data.months.every(row=>count(row.orderCount))||
+      sum(data.months,'gmvCents')!==data.gmvCents||sum(data.months,'orderCount')!==data.eligibleOrders||
+      !amountRows(data.categories,'name')||sum(data.categories,'gmvCents')!==data.gmvCents||
+      !amountRows(data.regions,'state')||sum(data.regions,'gmvCents')!==data.gmvCents||
+      sum(data.sellers,'freightCents')!==data.freightCents||
+      (data.eligibleOrders?(!Number.isFinite(data.aovCents)||data.aovCents!==data.gmvCents/data.eligibleOrders):data.aovCents!==null)||
+      (data.totalOrders?data.cancellationRate!==data.statusCounts.canceled/data.totalOrders:data.cancellationRate!==null))
+      throw new Error('Overview totals failed reconciliation. No sample fallback was used.');
   }
   return data;
 }

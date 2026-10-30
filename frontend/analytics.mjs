@@ -67,8 +67,9 @@ export function comparison(data,start,end) {
   if (range.start<data.meta.start||range.end>data.meta.end) return null;
   return aggregate(data,range.start,range.end);
 }
-export function monthlyCsv(summary) {
-  const lines=[['data_mode','month','eligible_orders','gmv_brl','average_order_value_brl'],...summary.months.map(m=>['sample',m.month,m.orderCount,(m.gmvCents/100).toFixed(2),m.orderCount?(m.gmvCents/100/m.orderCount).toFixed(2):''])];
+export function monthlyCsv(summary,mode='sample') {
+  if(!['sample','postgresql'].includes(mode))throw new Error('Unknown export source');
+  const lines=[['data_mode','month','eligible_orders','gmv_brl','average_order_value_brl'],...summary.months.map(m=>[mode,m.month,m.orderCount,(m.gmvCents/100).toFixed(2),m.orderCount?(m.gmvCents/100/m.orderCount).toFixed(2):''])];
   return lines.map(row=>row.join(',')).join('\r\n');
 }
 
@@ -143,4 +144,10 @@ export function paretoBins(rows,limit=30){
    label:group.length===1?(rows.length>20?String(first.rank):first.name.split(' ')[0]):`${first.rank}-${last.rank}`});
  }
  return bins;
+}
+
+/** Keep a readable donut while retaining all real category GMV in an explicit remainder. */
+export function categorySegments(categories,limit=5){
+ if(categories.length<=limit)return categories;
+ return [...categories.slice(0,limit-1),{name:'Other categories (grouped)',gmvCents:categories.slice(limit-1).reduce((n,row)=>n+row.gmvCents,0)}];
 }

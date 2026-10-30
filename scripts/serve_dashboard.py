@@ -36,7 +36,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
                     valid_origin=False
                 if not valid_origin:
                     self.send_error(403,'Cross-origin access denied'); return
-            if request.path in {'/api/analytics/sellers','/api/analytics/cohorts'}:
+            if request.path in {'/api/analytics/overview','/api/analytics/sellers','/api/analytics/cohorts'}:
                 self.proxy_analytics(request);return
             if request.path!='/api/quality/runs':
                 self.send_error(404);return
@@ -55,7 +55,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         if not authorization.startswith('Bearer ') or len(authorization)>4096:
             self.send_error(401,'Analyst bearer token required');return
         query=parse_qs(request.query,keep_blank_values=True)
-        allowed={'start','end'} if request.path.endswith('/sellers') else {'start','end','observation_end','horizon'}
+        allowed={'start','end'} if not request.path.endswith('/cohorts') else {'start','end','observation_end','horizon'}
         if not set(query)<=allowed or any(len(v)!=1 for v in query.values()) or len(request.query)>512:
             self.send_error(422,'Invalid analytics filters');return
         target=f'http://127.0.0.1:{self.api_port}/api/v1/analytics/'+request.path.rsplit('/',1)[1]
