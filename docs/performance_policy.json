@@ -1,0 +1,66 @@
+{
+  "version": "2.0",
+  "effective_date": "2026-10-30",
+  "approved_by": "Project owner, explicit request in project chat",
+  "scope": "Local portfolio analytics reference workload; engineering acceptance targets, not a production SLA or industry standard",
+  "supersedes": {
+    "id": "NFR-02",
+    "analytical_sql_p95_ms": 200,
+    "historical_result": "not achieved; historical evidence retained"
+  },
+  "targets": {
+    "NFR-01": {
+      "sql_lookup_p95_ms": 10,
+      "change": "unchanged"
+    },
+    "NFR-02": {
+      "analytical_sql_p95_ms": 400,
+      "workloads": [
+        "Overview: inclusive UTC 2018-01-01 through 2018-08-31",
+        "Four-table seller analytics: full loaded history"
+      ]
+    },
+    "NFR-07": {
+      "http_p95_ms": {
+        "1": 1000,
+        "4": 1500
+      },
+      "endpoints": [
+        "overview",
+        "sellers",
+        "cohorts"
+      ],
+      "start": "2018-01-01",
+      "end": "2018-08-31",
+      "required_success_status": 200
+    }
+  },
+  "measurement": {
+    "minimum_runs_per_workload_and_concurrency": 100,
+    "warmup_runs": 3,
+    "percentile": "nearest rank: sorted_samples[ceil(0.95*N)-1]",
+    "sql_scope": "EXPLAIN ANALYZE Execution Time; one statement in flight; excludes API/network",
+    "http_scope": "authenticated direct loopback FastAPI, complete response read and client JSON decoding; excludes proxy/browser",
+    "http_runs_at_concurrency_4": "100 total per endpoint, four simultaneous workers, not 100 per worker",
+    "reference_database": "PostgreSQL 16 in local Docker, existing loaded OLISTCORE dataset",
+    "sql_start": "2018-01-01",
+    "sql_end": "2018-08-31",
+    "work_mem_mb": 16,
+    "cache": "warm",
+    "correctness_required": true,
+    "record_context": [
+      "row counts",
+      "query/version",
+      "database settings",
+      "cache and concurrency",
+      "timing arrays/plans for SQL",
+      "HTTP statuses and request counts",
+      "hardware details for future runs"
+    ]
+  },
+  "stretch_goal": {
+    "analytical_sql_p95_ms": 200,
+    "blocking": false
+  },
+  "acceptance_boundary": "Passing scoped local checks does not accept all FR/NFR items or establish production capacity."
+}

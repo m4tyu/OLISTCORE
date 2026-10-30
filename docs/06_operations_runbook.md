@@ -38,7 +38,7 @@ GET /api/v1/buyers/{source-id}/profile returns only the authenticated buyer's hi
 
 `python -m pytest -q` runs unit/API tests and skips database tests unless TEST_DATABASE_URL names a disposable database. Run integration tests against an EMPTY disposable database whose admin may create group roles. Never point tests at the working database. Existing transaction SQL remains usable with `psql -v ON_ERROR_STOP=1 -f tests/verify_transactions.sql`.
 
-Set BENCHMARK_DATABASE_URL and run `python scripts/benchmark.py --source-id <canonical-source-id> --runs 100`. Save plans and counts with hardware, cache, concurrent workload and database settings. Measurements are Execution Time from EXPLAIN ANALYZE, not end-to-end HTTP latency. The script reports current P95; it does not manufacture the required >3000ms unindexed baseline or prove all deployments meet either SLA.
+Set BENCHMARK_DATABASE_URL and run `python scripts/benchmark.py --source-id <canonical-source-id> --runs 100`. Save plans and counts with hardware, cache, concurrent workload and database settings. Measurements are Execution Time from EXPLAIN ANALYZE, not end-to-end HTTP latency. The script reports measured SQL p95 and does not manufacture an unindexed baseline. Current acceptance is [performance v2.0](13_performance_requirements_revision.md): NFR-02 SQL p95 <=400 ms; NFR-07 direct authenticated HTTP p95 <=1,000 ms at concurrency 1 and <=1,500 ms at concurrency 4. SQL benchmarks do not establish HTTP latency. Use the paired SQL and authenticated HTTP commands in that decision record; preserve raw failures and test context. NFR-01 lookup latency remains <=10 ms. Local results do not establish a production SLA.
 
 ## Backup, restore and scheduling
 

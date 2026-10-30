@@ -1,5 +1,7 @@
 # Performance optimization - October 30, 2026
 
+Requirement revision v2.0 (October 30, 2026): [current acceptance and rationale](13_performance_requirements_revision.md) supersedes the former blocking <=200 ms limit. This report and its measurements remain the historical record of the optimization pass under the earlier target.
+
 ## Outcome
 
 This pass reduces Overview and full-history seller SQL latency while preserving every baseline output row. The full-history seller <=200 ms requirement remains OPEN. It was not reached in the authoritative 100-pair run. No business records or credentials were changed, and no schema/index migration remains to apply.

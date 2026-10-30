@@ -73,4 +73,4 @@ Code is MIT licensed; source dataset usage follows its own terms.
 
 ## Performance verification
 
-See [measured SQL and authenticated HTTP results](docs/12_performance_tuning.md). Analytics use bounded transaction-local working memory; global database settings and business data are unchanged. The full-history seller <=200 ms requirement remains open.
+See [measured SQL and authenticated HTTP results](docs/12_performance_tuning.md). Analytics use bounded transaction-local working memory; global database settings and business data are unchanged. Current [performance acceptance v2.0](docs/13_performance_requirements_revision.md) uses SQL p95 <=400 ms and direct analytics API p95 <=1,000 ms at concurrency 1 / <=1,500 ms at concurrency 4. The saved local reference checks pass these limits. The former <=200 ms SQL limit is a non-blocking stretch goal and remains historically unachieved.

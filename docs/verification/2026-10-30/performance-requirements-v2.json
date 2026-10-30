@@ -1,0 +1,107 @@
+{
+  "policy_version": "2.0",
+  "reviewed_date": "2026-10-30",
+  "method": "Reassessment of existing October 30 evidence; no benchmarks rerun",
+  "scoped_local_acceptance": "PASS",
+  "checks": [
+    {
+      "requirement": "NFR-02",
+      "workload": "overview",
+      "p95_ms": 221.875,
+      "limit_ms": 400,
+      "runs": 100,
+      "pass": true,
+      "source": "performance/paired.json"
+    },
+    {
+      "requirement": "NFR-02",
+      "workload": "seller",
+      "p95_ms": 321.406,
+      "limit_ms": 400,
+      "runs": 100,
+      "pass": true,
+      "source": "performance/paired.json"
+    },
+    {
+      "requirement": "NFR-07",
+      "workload": "overview_1",
+      "p95_ms": 564.9216000001616,
+      "limit_ms": 1000,
+      "runs": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "pass": true,
+      "source": "performance/http.json"
+    },
+    {
+      "requirement": "NFR-07",
+      "workload": "overview_4",
+      "p95_ms": 1100.5648000009387,
+      "limit_ms": 1500,
+      "runs": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "pass": true,
+      "source": "performance/http.json"
+    },
+    {
+      "requirement": "NFR-07",
+      "workload": "sellers_1",
+      "p95_ms": 215.41499999875668,
+      "limit_ms": 1000,
+      "runs": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "pass": true,
+      "source": "performance/http.json"
+    },
+    {
+      "requirement": "NFR-07",
+      "workload": "sellers_4",
+      "p95_ms": 638.9897999997629,
+      "limit_ms": 1500,
+      "runs": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "pass": true,
+      "source": "performance/http.json"
+    },
+    {
+      "requirement": "NFR-07",
+      "workload": "cohorts_1",
+      "p95_ms": 349.6032000002742,
+      "limit_ms": 1000,
+      "runs": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "pass": true,
+      "source": "performance/http.json"
+    },
+    {
+      "requirement": "NFR-07",
+      "workload": "cohorts_4",
+      "p95_ms": 395.33529999971506,
+      "limit_ms": 1500,
+      "runs": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "pass": true,
+      "source": "performance/http.json"
+    }
+  ],
+  "not_reassessed": [
+    "NFR-01 point lookup",
+    "NFR-03 through NFR-06",
+    "functional requirements",
+    "production SLA and capacity"
+  ],
+  "old_200ms_target": "not achieved; now non-blocking stretch goal; historical reports unchanged",
+  "policy": "../../performance_policy.json",
+  "hardware_limit": "Detailed hardware inventory was not fully captured in the original reports; no hardware-normalized or production comparison is claimed."
+}
