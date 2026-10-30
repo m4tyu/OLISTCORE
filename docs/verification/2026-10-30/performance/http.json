@@ -1,0 +1,73 @@
+{
+  "at_utc": "2026-10-30T15:26:07.789272+00:00",
+  "scope": "direct authenticated loopback FastAPI HTTP; includes DB pool/query, serialization and HTTP; excludes browser/proxy",
+  "runs_per_endpoint_per_level": 100,
+  "results": {
+    "overview_1": {
+      "runs": 100,
+      "p95_ms": 564.9216000001616,
+      "min_ms": 283.1385000008595,
+      "max_ms": 780.8706999985588,
+      "concurrency": 1,
+      "status_counts": {
+        "200": 100
+      },
+      "requests_per_second": 2.3187090222089743
+    },
+    "overview_4": {
+      "runs": 100,
+      "p95_ms": 1100.5648000009387,
+      "min_ms": 459.78939999986324,
+      "max_ms": 1276.4485999996396,
+      "concurrency": 4,
+      "status_counts": {
+        "200": 100
+      },
+      "requests_per_second": 4.929529516435445
+    },
+    "sellers_1": {
+      "runs": 100,
+      "p95_ms": 215.41499999875668,
+      "min_ms": 134.82879999901343,
+      "max_ms": 330.4762000007031,
+      "concurrency": 1,
+      "status_counts": {
+        "200": 100
+      },
+      "requests_per_second": 5.805013329093927
+    },
+    "sellers_4": {
+      "runs": 100,
+      "p95_ms": 638.9897999997629,
+      "min_ms": 294.6986000006291,
+      "max_ms": 763.7024000014208,
+      "concurrency": 4,
+      "status_counts": {
+        "200": 100
+      },
+      "requests_per_second": 8.692191472357933
+    },
+    "cohorts_1": {
+      "runs": 100,
+      "p95_ms": 349.6032000002742,
+      "min_ms": 167.65680000025895,
+      "max_ms": 422.9170999988128,
+      "concurrency": 1,
+      "status_counts": {
+        "200": 100
+      },
+      "requests_per_second": 4.168522006336335
+    },
+    "cohorts_4": {
+      "runs": 100,
+      "p95_ms": 395.33529999971506,
+      "min_ms": 206.9004999993922,
+      "max_ms": 537.3945999999705,
+      "concurrency": 4,
+      "status_counts": {
+        "200": 100
+      },
+      "requests_per_second": 13.442708406777125
+    }
+  }
+}

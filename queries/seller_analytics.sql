@@ -1,6 +1,7 @@
--- Four-table workload. Payment keys are deduplicated before the item join.
+-- Four-table workload. Stream payment-key deduplication over the existing primary key.
+-- DISTINCT ON preserves split-payment semantics without a large hash aggregate.
 -- Booked GMV excludes freight and canceled/unavailable orders; UTC purchase month.
-WITH paid AS (SELECT order_id FROM order_payments GROUP BY order_id),
+WITH paid AS (SELECT DISTINCT ON (order_id) order_id FROM order_payments ORDER BY order_id),
 monthly AS (
  SELECT date_trunc('month',o.purchase_timestamp AT TIME ZONE 'UTC') AS month,
         i.seller_id,count(DISTINCT o.order_id) AS order_count,

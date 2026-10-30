@@ -70,3 +70,7 @@ API writes require a signed buyer JWT. Checkout now requires customer_token; can
 Performance and recovery targets are requirements, not universal guarantees. Consult the dated verification evidence in the changelog before quoting results. This project has no payment gateway, stock service, account-balance ledger, commission rules or refund/chargeback integration.
 
 Code is MIT licensed; source dataset usage follows its own terms.
+
+## Performance verification
+
+See [measured SQL and authenticated HTTP results](docs/12_performance_tuning.md). Analytics use bounded transaction-local working memory; global database settings and business data are unchanged. The full-history seller <=200 ms requirement remains open.

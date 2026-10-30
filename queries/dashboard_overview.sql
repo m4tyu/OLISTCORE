@@ -1,30 +1,33 @@
--- Order counts come from orders, independently of item cardinality.
--- Every eligible item contributes once; payments are deliberately not joined.
-WITH selected AS MATERIALIZED (
- SELECT order_id,status,purchase_timestamp FROM orders
- WHERE purchase_timestamp >= %(start)s AND purchase_timestamp < %(stop)s
-), eligible AS (
- SELECT * FROM selected WHERE status NOT IN ('canceled','unavailable')
-), lines AS MATERIALIZED (
- SELECT i.product_id,i.seller_id,i.price,i.freight_value FROM eligible o JOIN order_items i USING(order_id)
-), monthly AS (
- SELECT date_trunc('month',o.purchase_timestamp AT TIME ZONE 'UTC')::date AS month,
- count(DISTINCT o.order_id) AS orders,coalesce(sum(i.price),0) AS gmv
- FROM eligible o LEFT JOIN order_items i USING(order_id) GROUP BY 1
+-- Count order facts independently; allocate item amounts once across grouping sets.
+WITH selected AS NOT MATERIALIZED (
+ SELECT order_id,status,date_trunc('month',purchase_timestamp AT TIME ZONE 'UTC')::date AS month
+ FROM orders WHERE purchase_timestamp >= %(start)s AND purchase_timestamp < %(stop)s
+), counts AS MATERIALIZED (
+ SELECT month,status,GROUPING(month,status) AS kind,count(*) AS total,
+ count(*) FILTER(WHERE status NOT IN ('canceled','unavailable')) AS eligible
+ FROM selected GROUP BY GROUPING SETS ((),(month),(status))
+), money AS MATERIALIZED (
+ SELECT o.month,coalesce(nullif(trim(p.category_name),''),'Uncategorized') AS category,
+ coalesce(nullif(trim(s.state),''),'Unknown') AS state,
+ GROUPING(o.month,coalesce(nullif(trim(p.category_name),''),'Uncategorized'),coalesce(nullif(trim(s.state),''),'Unknown')) AS kind,
+ sum(i.price) AS gmv,sum(i.freight_value) AS freight
+ FROM selected o JOIN order_items i USING(order_id)
+ LEFT JOIN products p USING(product_id) LEFT JOIN sellers s USING(seller_id)
+ WHERE o.status NOT IN ('canceled','unavailable')
+ GROUP BY GROUPING SETS ((),(o.month),(coalesce(nullif(trim(p.category_name),''),'Uncategorized')),(coalesce(nullif(trim(s.state),''),'Unknown')))
 ), months AS (
  SELECT generate_series(date_trunc('month',%(start)s::timestamptz AT TIME ZONE 'UTC'),
  date_trunc('month',(%(stop)s::timestamptz-interval '1 day') AT TIME ZONE 'UTC'),interval '1 month')::date AS month
 )
-SELECT 'total' AS section,'' AS key,(SELECT count(*) FROM selected) AS orders,
- coalesce(sum(price),0) AS gmv,coalesce(sum(freight_value),0) AS freight FROM lines
+SELECT 'total' AS section,'' AS key,c.total AS orders,coalesce(m.gmv,0) AS gmv,coalesce(m.freight,0) AS freight
+ FROM counts c CROSS JOIN money m WHERE c.kind=3 AND m.kind=7
 UNION ALL
-SELECT 'status',status,count(*),0,0 FROM selected GROUP BY status
+SELECT 'status',status,total,0,0 FROM counts WHERE kind=2
 UNION ALL
-SELECT 'month',to_char(m.month,'YYYY-MM'),coalesce(v.orders,0),coalesce(v.gmv,0),0
- FROM months m LEFT JOIN monthly v USING(month)
+SELECT 'month',to_char(m.month,'YYYY-MM'),coalesce(c.eligible,0),coalesce(v.gmv,0),0 FROM months m
+ LEFT JOIN counts c ON c.month=m.month AND c.kind=1
+ LEFT JOIN money v ON v.month=m.month AND v.kind=3
 UNION ALL
-SELECT 'category',coalesce(nullif(trim(p.category_name),''),'Uncategorized'),0,sum(l.price),0
- FROM lines l LEFT JOIN products p USING(product_id) GROUP BY 2
+SELECT 'category',category,0,gmv,0 FROM money WHERE kind=5
 UNION ALL
-SELECT 'region',coalesce(nullif(trim(s.state),''),'Unknown'),0,sum(l.price),0
- FROM lines l LEFT JOIN sellers s USING(seller_id) GROUP BY 2;
+SELECT 'region',state,0,gmv,0 FROM money WHERE kind=6;

@@ -1,0 +1,16 @@
+{
+  "global_session_work_mem": "4MB",
+  "hash_mem_multiplier": "2",
+  "item_indexes": [
+    "order_items_pkey",
+    "idx_order_items_product_id",
+    "idx_order_items_seller_id"
+  ],
+  "migration_names": [
+    "001_init_schema.sql",
+    "002_stored_procedures.sql",
+    "003_audit_and_contracts.sql",
+    "004_profile_index.sql",
+    "005_financial_and_audit_guards.sql"
+  ]
+}

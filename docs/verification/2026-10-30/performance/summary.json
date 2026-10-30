@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-30",
+  "paired_sql": {
+    "overview": {
+      "before_p95_ms": 388.827,
+      "after_p95_ms": 221.875,
+      "p95_reduction_percent": 42.94,
+      "before_temp_written_blocks": 1995,
+      "after_temp_written_blocks": 0,
+      "rows_equal": 108
+    },
+    "seller": {
+      "before_p95_ms": 369.777,
+      "after_p95_ms": 321.406,
+      "p95_reduction_percent": 13.08,
+      "before_temp_written_blocks": 860,
+      "after_temp_written_blocks": 0,
+      "rows_equal": 16243
+    }
+  },
+  "tests": {
+    "python_non_integration": 77,
+    "javascript": 31,
+    "postgresql_temp_table": 5
+  },
+  "full_history_seller_200ms_target": "not achieved",
+  "retained_schema_changes": false,
+  "business_data_changed": false,
+  "http_requests_measured": 600,
+  "http_status": "600/600 HTTP 200",
+  "http_scope": "direct authenticated loopback FastAPI HTTP; includes DB pool/query, serialization and HTTP; excludes browser/proxy"
+}

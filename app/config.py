@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: SecretStr
     DB_POOL_MIN_SIZE: int = Field(2, ge=1)
     DB_POOL_MAX_SIZE: int = Field(10, ge=1)
+    ANALYTICS_WORK_MEM_MB: int = Field(16, ge=4, le=32)
     APP_NAME: str = 'Olist Core Data API'
     DEBUG: bool = False
     JWT_SECRET: SecretStr | None = None

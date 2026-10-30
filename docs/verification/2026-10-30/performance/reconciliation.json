@@ -1,0 +1,30 @@
+{
+  "verified_at": "2026-10-30T15:25:52.538084+00:00",
+  "source": "actual_postgresql",
+  "start": "2018-01-01",
+  "end": "2018-08-31",
+  "reconciliation": "passed: all KPIs, status counts, monthly values, category/state amounts, seller GMV and previous-period KPIs matched independent Python calculations",
+  "total_orders": 53472,
+  "eligible_orders": 53228,
+  "gmv_cents": 727291739,
+  "aov_cents": 13663.705925452768,
+  "cancellation_rate": 0.0045631358467983245,
+  "categories": 73,
+  "seller_states": 21,
+  "previous": {
+    "start": "2017-05-03",
+    "end": "2017-12-31",
+    "gmvCents": 494782424,
+    "eligibleOrders": 36427,
+    "aovCents": 13582.848546407884,
+    "cancellationRate": 0.004019248646579538
+  },
+  "sql_execution_only": {
+    "work_mem_mb": 16,
+    "runs": 20,
+    "p95_ms": 192.041,
+    "min_ms": 153.269,
+    "max_ms": 261.133
+  },
+  "persistent_writes": false
+}

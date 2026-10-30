@@ -1,5 +1,7 @@
 # Actual Overview integration - October 30, 2026
 
+Subsequent optimization measurements: [performance tuning](12_performance_tuning.md). The numbers below record the Overview integration milestone.
+
 ## Result and workflow
 
 Overview now supports the same analyst-authenticated PostgreSQL mode as seller analytics and buyer cohorts. Sample mode remains an explicit option. Data Quality continues to show saved actual ingestion reports; it is not a current database reconciliation page.

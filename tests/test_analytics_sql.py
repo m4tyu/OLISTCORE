@@ -18,6 +18,7 @@ def analytics_db():
         conn.execute('CREATE TEMP TABLE sellers(seller_id uuid,city text,state text) ON COMMIT DROP')
         conn.execute('CREATE TEMP TABLE order_items(order_id uuid,seller_id uuid,price numeric,freight_value numeric,product_id uuid) ON COMMIT DROP')
         conn.execute('CREATE TEMP TABLE products(product_id uuid,category_name text) ON COMMIT DROP')
+        conn.execute('CREATE TEMP TABLE order_payments(order_id uuid,payment_sequential int,payment_value numeric) ON COMMIT DROP')
         conn.execute('SET LOCAL search_path=pg_temp,public')
         yield conn
         conn.rollback()
@@ -68,3 +69,31 @@ def test_overview_sql_counts_orders_once_and_reconciles_every_breakdown(analytic
     assert c.execute(OVERVIEW_KPI_SQL,bounds(date(2018,1,1),date(2018,2,28))).fetchone()==(4,2,1,Decimal('17.10'))
     empty=overview_rows(c.execute(OVERVIEW_SQL,bounds(date(2019,1,1),date(2019,1,31))).fetchall())
     assert empty['totalOrders']==0 and empty['aovCents'] is None and empty['cancellationRate'] is None
+
+
+def test_analytics_memory_budget_is_transaction_local():
+    if os.getenv('ANALYTICS_SQL_TESTS')!='1':pytest.skip('Set ANALYTICS_SQL_TESTS=1')
+    with psycopg.connect(settings.database_url,autocommit=True) as c:
+        original=c.execute("SHOW work_mem").fetchone()[0]
+        with c.transaction():
+            c.execute('SET TRANSACTION READ ONLY')
+            c.execute("SELECT set_config('work_mem',%s,true)",(f'{settings.ANALYTICS_WORK_MEM_MB}MB',))
+            assert c.execute('SHOW work_mem').fetchone()[0]==f'{settings.ANALYTICS_WORK_MEM_MB}MB'
+        assert c.execute('SHOW work_mem').fetchone()[0]==original
+
+
+def test_full_history_seller_stream_deduplicates_split_payments_and_items(analytics_db):
+    from pathlib import Path
+    c=analytics_db;a,b=uuid4(),uuid4();buyer=uuid4()
+    for sid in (a,b):c.execute("INSERT INTO sellers VALUES(%s,'City','SP')",(sid,))
+    def add(status,paid,lines):
+        oid=uuid4();c.execute("INSERT INTO orders VALUES(%s,%s,%s,'2018-01-01T00:00:00Z')",(oid,buyer,status))
+        for sid,price in lines:c.execute('INSERT INTO order_items(order_id,seller_id,price,freight_value) VALUES(%s,%s,%s,0.10)',(oid,sid,price))
+        if paid:
+            c.execute('INSERT INTO order_payments VALUES(%s,1,5),(%s,2,12.40)',(oid,oid))
+    add('delivered',True,[(a,'10.10'),(a,'5.00'),(b,'2.00')])
+    add('delivered',False,[(a,'900')])
+    add('canceled',True,[(b,'800')])
+    sql=(Path(__file__).resolve().parents[1]/'queries/seller_analytics.sql').read_text(encoding='utf-8')
+    rows=c.execute(sql).fetchall();result={row[1]:(row[3],row[4],row[5]) for row in rows}
+    assert result=={a:(1,Decimal('15.10'),Decimal('0.20')),b:(1,Decimal('2.00'),Decimal('0.10'))}

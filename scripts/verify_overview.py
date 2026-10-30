@@ -41,7 +41,7 @@ def verify(start,end,runs):
     if runs<20:raise ValueError('Use at least 20 query measurements')
     with asyncio.Runner(loop_factory=loop_factory) as runner:data=runner.run(snapshot(start,end))
     with psycopg.connect(settings.database_url,autocommit=True) as conn:
-        conn.execute('SET default_transaction_read_only=on');conn.execute("SET TIME ZONE 'UTC'");conn.execute('SET statement_timeout=15000')
+        conn.execute("SELECT set_config('work_mem',%s,false)",(f'{settings.ANALYTICS_WORK_MEM_MB}MB',));conn.execute('SET default_transaction_read_only=on');conn.execute("SET TIME ZONE 'UTC'");conn.execute('SET statement_timeout=15000')
         ref=reference(conn,start,end)
         for field in ['totalOrders','eligibleOrders','gmvCents','freightCents','aovCents','cancellationRate','statusCounts']:assert data[field]==ref[field],field
         assert {r['name']:r['gmvCents'] for r in data['categories']}==dict(ref['categories'])
@@ -60,7 +60,7 @@ def verify(start,end,runs):
             'reconciliation':'passed: all KPIs, status counts, monthly values, category/state amounts, seller GMV and previous-period KPIs matched independent Python calculations',
             'total_orders':data['totalOrders'],'eligible_orders':data['eligibleOrders'],'gmv_cents':data['gmvCents'],'aov_cents':data['aovCents'],
             'cancellation_rate':data['cancellationRate'],'categories':len(data['categories']),'seller_states':len(data['regions']),
-            'previous':data['previous'],'sql_execution_only':{'runs':runs,'p95_ms':sorted(samples)[math.ceil(.95*runs)-1],'min_ms':min(samples),'max_ms':max(samples)},
+            'previous':data['previous'],'sql_execution_only':{'work_mem_mb':settings.ANALYTICS_WORK_MEM_MB,'runs':runs,'p95_ms':sorted(samples)[math.ceil(.95*runs)-1],'min_ms':min(samples),'max_ms':max(samples)},
             'persistent_writes':False}
 
 if __name__=='__main__':

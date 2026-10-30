@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from app.auth import current_analyst
+from app.config import settings
 from app.db import get_db_connection
 
 router = APIRouter(prefix='/api/v1/analytics', tags=['Analyst analytics'])
@@ -38,6 +39,8 @@ async def begin(cur):
     await cur.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
     await cur.execute("SET LOCAL statement_timeout = '5s'")
     await cur.execute("SET LOCAL TIME ZONE 'UTC'")
+    # Transaction-local; restored when the pooled connection is returned.
+    await cur.execute("SELECT set_config('work_mem',%s,true)", (f'{settings.ANALYTICS_WORK_MEM_MB}MB',))
 
 
 async def metadata(cur):

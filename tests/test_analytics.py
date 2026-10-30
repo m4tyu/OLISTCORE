@@ -59,6 +59,7 @@ def test_seller_exact_cents_parameters_and_read_only_transaction(client,monkeypa
     assert payload['meta']['source']=='postgresql'
     assert response.headers['Cache-Control']=='no-store'
     assert 'READ ONLY' in calls[0][0] and 'REPEATABLE READ' in calls[0][0]
+    assert ("SELECT set_config('work_mem',%s,true)",(f'{settings.ANALYTICS_WORK_MEM_MB}MB',)) in calls
     assert calls[-1][1]['stop']==datetime(2018,2,1,tzinfo=timezone.utc)
 
 def test_cohort_future_mask_partial_month_and_canonical_aggregates(client,monkeypatch):
@@ -122,3 +123,10 @@ def test_overview_snapshot_includes_real_prior_and_no_raw_buyer_rows(client,monk
     assert d['aovCents']==(None if empty else 1010)
     assert d['cancellationRate']==(None if empty else 1/3)
     assert 'user_id' not in response.text and 'customer_token' not in response.text
+
+
+@pytest.mark.parametrize('memory',[3,33])
+def test_analytics_memory_budget_is_bounded(memory):
+    from app.config import Settings
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):Settings(ANALYTICS_WORK_MEM_MB=memory)

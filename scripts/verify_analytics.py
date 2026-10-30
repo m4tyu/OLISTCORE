@@ -29,6 +29,7 @@ def verify(start,end,runs):
     stop=datetime.combine(cutoff+timedelta(days=1),time.min,timezone.utc)
     with psycopg.connect(settings.database_url,autocommit=True) as conn:
         conn.execute('SET default_transaction_read_only=on')
+        conn.execute("SELECT set_config('work_mem',%s,false)",(f'{settings.ANALYTICS_WORK_MEM_MB}MB',))
         conn.execute("SET TIME ZONE 'UTC'")
         conn.execute('SET statement_timeout=15000')
         records=conn.execute("SELECT i.seller_id,i.order_id,i.price,i.freight_value FROM orders o JOIN order_items i USING(order_id) WHERE o.purchase_timestamp >= %(start)s AND o.purchase_timestamp < %(stop)s AND o.status NOT IN ('canceled','unavailable')",params)
